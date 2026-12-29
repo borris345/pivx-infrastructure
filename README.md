@@ -14,6 +14,7 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 |---|---|
 | [SETUP-GUIDE.md](SETUP-GUIDE.md) | **Start here to run a server.** Every step, for people who don't write code |
 | [PLAN.md](PLAN.md) | **The proposal.** What could break, and what could be done about it |
+| [The ideas](../../issues?q=is%3Aopen+label%3Aidea) | **Seven ideas to talk about,** each in its own pull request: how people could work together, a much faster first sync, a node's memory, a list of improvements, a vote where everybody gets a say, ready-made changes for pivx.org, and what PIVX already has |
 | [JOBS.md](JOBS.md) | What people do for PIVX, and where a second person is needed |
 | [BUDGET-FINALIZATION.md](BUDGET-FINALIZATION.md) | **Urgent, needed from 5 January.** How to make sure proposals get paid |
 | [server-scripts](server-scripts) | Scripts that secure a server and set up each service |
@@ -32,7 +33,7 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 
 - **Every pull request and every fix explains itself in plain words:** what's wrong today, what changes, the drawbacks, and how it was tested. An automatic check looks for all four.
 - **Keeping PIVX running** (these server scripts and guides) goes in as soon as the automatic tests pass, because it's needed quickly.
-- **New ideas, and every change to a wallet or PIVX Core,** even an urgent one, wait as [pull requests](../../pulls?q=is%3Aopen+label%3A%22needs+checking%22) until someone else has checked them. Nobody approves their own.
+- **New ideas, and every change to a wallet or PIVX Core,** even an urgent one, wait as [pull requests](../../pulls?q=is%3Aopen+label%3Aidea) until someone else has checked them. Nobody approves their own.
 - **This project has the problem it's about:** only one person can let changes in. If they're away, everything waits. So it needs more owners too.
 - **A new name in [servers.json](server-scripts/servers.json)** waits until someone else has checked who runs it, because people trust that list.
 

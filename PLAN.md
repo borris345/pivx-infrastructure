@@ -30,7 +30,7 @@ Some people want masternode votes to decide everything. Others say that votes ar
 |---|---|---|
 | **People who do the work** | They keep what they run, and decide how it's done | A second person, 60 days' notice, and a public answer when they go against a vote |
 | **Masternode owners** | The same votes about money as today, and services that don't disappear overnight | Votes about anything else are advice |
-| **Stakers** | Nothing yet. [We want to give them a say too](../../blob/idea-list/ideas/staker-votes.md), but it still has to be built | It would start as advice |
+| **Stakers** | Nothing yet. But [a vote where everybody gets a say](../../blob/idea-list/ideas/staker-votes.md) works in a private test network now | It would start as advice |
 
 **What if somebody says no?** Nobody can be forced, and this proposal doesn't try to. But masternode owners decide what gets paid. So they can ask for the three promises before they pay for a service, and change their vote if a promise isn't kept. That needs no new rule.
 
