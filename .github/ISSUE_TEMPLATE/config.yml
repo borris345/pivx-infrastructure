@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Found a security hole?
+    url: https://github.com/borris345/pivx-infrastructure/security/advisories/new
+    about: Please report it privately, not here.
+  - name: Don't like GitHub?
+    url: https://forum.pivx.org
+    about: Reply on the PIVX forum instead. Somebody will copy it over.

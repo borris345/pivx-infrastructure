@@ -1,0 +1,15 @@
+name: A new idea
+description: Something that would make PIVX better
+labels: [needs checking]
+body:
+  - type: textarea
+    attributes:
+      label: What problem does it solve, and for whom?
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Has PIVX already solved it?
+      description: PIVX has about 90 projects. Have a look at FORKS.md, or just say you're not sure.
+  - type: textarea
+    attributes:
+      label: Did AI help? Which one, and with what?
