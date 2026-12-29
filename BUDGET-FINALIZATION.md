@@ -49,7 +49,7 @@ For a guide to timing: the fee for December's payout was paid 29 blocks after su
 7. **If not, check your list.** Type `getbudgetprojection` in the debug console. It shows the proposals your wallet will send. If someone else's wallet shows different proposals, don't unlock yet.
 8. **Unlock the wallet.** Click the padlock and choose *Unlock Wallet*, not *Staking Only*. At the next block it pays the 5 PIV.
 9. **As soon as you see that payment, lock it again.** Click the padlock and choose *Lock Wallet*. If it stays unlocked, it can spend more of your PIV on fees. Leave PIVX Core open. After 6 confirmations it sends the budget by itself, also when it's locked.
-10. **After about 10 minutes, check that it's there,** and post the transaction on the forum. If it isn't there after half an hour, the list of passing proposals may have changed in between. Then do steps 8 and 9 once more, which costs another 5 PIV. If that doesn't help, keep the wallet locked and ask on the forum.
+10. **After about 10 minutes, check that it's there,** and post the transaction on the forum. If it isn't there after half an hour, look if the payment has at least 6 confirmations, and check both places above again, in case somebody else has done it. If it's still missing, the list of passing proposals has probably changed in between. New votes can also change just its order. Then do steps 8 and 9 once more, which costs another 5 PIV. If that doesn't help, keep the wallet locked and ask on the forum.
 
 **If you're the second person,** check at 12:00 UTC, and unlock only if it still hasn't been done.
 

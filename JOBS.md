@@ -55,7 +55,7 @@
 | Job | Now | Second person |
 |---|---|---|
 | PIVX's GitHub. Not a job to sign up for, because its owners decide who they are | Fuzzbawls says it has several owners, and that it's covered if somebody can't go on. Does that include approving changes and making releases? Yes or no is enough, please don't post names | |
-| Reviewing Core changes (at least 2) | Fuzzbawls merged nearly everything. Liquid369 can too | **More people needed** |
+| Reviewing Core changes (the idea is at least 3 people who can approve) | Fuzzbawls does most of it | **More people needed** |
 | SPMT and PET4L | Liquid369 has been refreshing both | |
 | Building releases (at least 3 people) | Three people built 5.6.1 | |
 | Mac signing, for Core, SPMT and PET4L | Fuzzbawls. Needs an Apple developer account | |
