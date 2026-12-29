@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIVX wallets</title>
+  <meta name="description" content="Which PIVX wallet to use, where to download it, and how to check that it is real.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="draft"><b>Draft for discussion.</b> This is not the official PIVX website. That is <a href="https://pivx.org">pivx.org</a>.</p>
+  <header>
+    <a class="logo" href="index.html">PIVX</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="wallets.html" aria-current="page">Wallets</a>
+      <a href="earn.html">Staking and masternodes</a>
+      <a href="dao.html">How PIVX is run</a>
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Which wallet should I use?</h1>
+    <div class="table"><table>
+      <tr><th>If you want to</th><th>Use</th><th>Good to know</th></tr>
+      <tr><td><b>Start quickly,</b> on a computer or phone</td><td><a href="https://app.mypivxwallet.org">MyPIVXWallet</a></td><td>It runs in your browser. Your keys stay with you</td></tr>
+      <tr><td><b>Check everything yourself,</b> or stake at home</td><td><a href="#core">PIVX Core</a></td><td>It downloads the whole blockchain, which takes many hours and a lot of disk space</td></tr>
+      <tr><td><b>Use a Ledger</b></td><td><a href="https://app.mypivxwallet.org">MyPIVXWallet</a> or <a href="https://github.com/PIVX-Project/PET4L/releases/latest">PET4L</a></td><td>MyPIVXWallet for sending and receiving. PET4L if you also want to cold stake</td></tr>
+      <tr><td><b>Run masternodes</b> with a Ledger</td><td><a href="https://github.com/PIVX-Project/PIVX-SPMT/releases/latest">SPMT</a></td><td>The keys to your 10,000 PIV stay on your device</td></tr>
+    </table></div>
+    <p class="note"><b>Got a Trezor? Don't send PIV to it.</b> Trezor stopped supporting PIVX, so only very old Trezor software still works. Never use a Trezor address for cold staking, because you may not be able to get the coins back out.</p>
+    <p>PET4L and SPMT come with servers that one person runs. If those are switched off, your coins are still safe on your device. But you'll need another server, or PIVX Core on your own computer, before the tools work again.</p>
+
+    <h2 id="core">PIVX Core 5.6.1</h2>
+    <p class="downloads">
+      <a href="https://github.com/PIVX-Project/PIVX/releases/download/v5.6.1/pivx-5.6.1-win64-setup-unsigned.exe">Windows</a>
+      <a href="https://github.com/PIVX-Project/PIVX/releases/download/v5.6.1/pivx-5.6.1-osx.dmg">Mac</a>
+      <a href="https://github.com/PIVX-Project/PIVX/releases/download/v5.6.1/pivx-5.6.1-x86_64-linux-gnu.tar.gz">Linux</a>
+      <a href="https://github.com/PIVX-Project/PIVX/releases/tag/v5.6.1">Everything else</a>
+    </p>
+
+    <h2 id="check">Check your download</h2>
+    <p>This tells you that your file is complete, and the same as the one on PIVX's GitHub page. It can't tell you if somebody broke into the GitHub page itself. For that you'd have to check the signature on the list too. Ask on the <a href="https://forum.pivx.org">forum</a> if you want to do that.</p>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/PIVX-Project/PIVX/releases/download/v5.6.1/SHA256SUMS.asc">the official list of codes</a>.</li>
+      <li>Work out the code of your own file. Open the window, type the first line and press Enter, then the second.<br>Windows, in PowerShell: <code>cd ~\Downloads</code> then <code>Get-FileHash pivx-5.6.1-win64-setup-unsigned.exe</code><br>Mac, in Terminal: <code>cd ~/Downloads</code> then <code>shasum -a 256 pivx-5.6.1-osx.dmg</code><br>Linux: <code>cd ~/Downloads</code> then <code>sha256sum pivx-5.6.1-x86_64-linux-gnu.tar.gz</code></li>
+      <li>In the list, find the line with the name of your file, and compare the whole code. Capital or small letters make no difference. If anything else is different, delete the file and tell us on the <a href="https://forum.pivx.org">forum</a>.</li>
+    </ol>
+
+    <h2>Before you put money in</h2>
+    <ul>
+      <li><b>Make a backup.</b> In MyPIVXWallet that's your recovery words. The wallet calls them your seed phrase, and you have to write them down when it shows them. In PIVX Core, set a passphrase first, then go to Settings, Wallet Data, Wallet and save a copy. Keep the copy on a USB stick, not only on your computer, and make a new one now and then.</li>
+      <li><b>Without a passphrase,</b> anybody who finds that file can take your coins. If you forget the passphrase, nobody can get them back.</li>
+      <li><b>Try it with a small amount first,</b> both sending and receiving.</li>
+      <li><b>Nobody from PIVX will ever ask for your recovery words, your keys or your wallet file.</b> Anybody who does is a scammer.</li>
+    </ul>
+  </main>
+  <footer>
+    <p>
+      <a href="https://github.com/PIVX-Project/PIVX">Code</a>
+      <a href="https://docs.pivx.org">Guides</a>
+      <a href="https://forum.pivx.org">Forum</a>
+      <a href="https://discord.pivx.org">Discord</a>
+      <a href="https://t.me/PIVX_official">Telegram</a>
+      <a href="https://explorer.pivx.org">Block explorer</a>
+    </p>
+    <p>PIVX is run by the people who use it. This page has no trackers, cookies or scripts.</p>
+  </footer>
+</body>
+</html>

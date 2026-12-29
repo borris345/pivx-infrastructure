@@ -1,0 +1,28 @@
+# Checks the draft website, and takes a picture of every page on a computer and on a phone.
+name: Website
+on:
+  pull_request:
+    paths: [ideas/website/**, .github/workflows/website.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  website:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 ideas/website/check.py
+      - run: python3 -B ideas/website/test_check.py
+      - name: Pictures
+        if: always()
+        run: |
+          mkdir pictures
+          for page in index wallets earn dao help; do
+            for size in computer:1280,1500 phone:500,2200; do
+              google-chrome --headless=new --hide-scrollbars --window-size=${size#*:} --screenshot="$PWD/pictures/$page-${size%:*}.png" "file://$PWD/ideas/website/$page.html" 2> /dev/null
+            done
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: pictures, path: pictures}
