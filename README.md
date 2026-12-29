@@ -14,12 +14,26 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 |---|---|
 | [SETUP-GUIDE.md](SETUP-GUIDE.md) | **Start here to run a server.** Every step, for people who don't write code |
 | [PLAN.md](PLAN.md) | **The proposal.** What could break, and what could be done about it |
-| [The ideas](../../issues?q=is%3Aopen+label%3Aidea) | **Seven ideas to talk about,** each in its own pull request: how people could work together, a much faster first sync, a node's memory, a list of improvements, a vote where everybody gets a say, ready-made changes for pivx.org, and what PIVX already has |
+| [The ideas](#the-ideas) | **Seven ideas to talk about,** each in its own pull request |
 | [JOBS.md](JOBS.md) | What people do for PIVX, and where a second person is needed |
 | [BUDGET-FINALIZATION.md](BUDGET-FINALIZATION.md) | **Urgent, needed from 5 January.** How to make sure proposals get paid |
 | [server-scripts](server-scripts) | Scripts that secure a server and set up each service |
 | [PROPOSAL.md](PROPOSAL.md) | Draft proposal for masternode owners |
 | [FORKS.md](FORKS.md) | Backup copies of PIVX's repositories, in case an original is ever lost |
+
+## The ideas
+
+Each one is a pull request, so everybody can read it, comment on it and suggest changes. They're only ideas.
+
+| | |
+|---|---|
+| **Governance** | [A vote where everybody gets a say](../../pull/6): stakers, users, people who work for PIVX, and masternodes. It works in a private test network. [How it works, and the four designs from 2017](../../blob/idea-staker-vote/ideas/governance.md) |
+| **Working together** | [How people could work together](../../pull/2), with nobody in charge |
+| **A faster first sync** | [Not repeating a slow calculation](../../pull/3) for every block |
+| **Less memory** | [Where a node's memory goes, and what helps](../../pull/4) |
+| **Improvements** | [Ideas from Bitcoin Core, Dash and Zcash](../../pull/5), and PIVX's own unfinished work |
+| **The website** | [22 ready-made changes for pivx.org](../../pull/7) |
+| **What's there already** | [What PIVX already has](../../pull/8), so that nobody builds things twice |
 
 ## How to help
 
