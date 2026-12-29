@@ -1,0 +1,12 @@
+name: Something is wrong or doesn't work
+description: A script failed, a page is wrong, or a step wasn't clear
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Say which page or script, and paste the message you saw. Never paste passwords or private keys.
+    validations: {required: true}
+  - type: input
+    attributes:
+      label: Where did you try it?
+      description: For example a rented server with Ubuntu 24.04, and which hosting company
