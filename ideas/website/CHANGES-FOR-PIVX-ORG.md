@@ -1,6 +1,6 @@
 # Ready-made changes for pivx.org
 
-This is a friendly offer for the people who look after pivx.org. Nothing goes on the site unless you want it. Just say which numbers are OK, and paste the new text. Checked on 29 December 2026.
+These are only suggestions for the people who look after pivx.org. Nothing goes on the site unless you want it. Just say which numbers are OK, and paste the new text. Checked on 29 December 2026.
 
 ### 1
 
@@ -81,7 +81,7 @@ PET4L is a tool from PIVX developers for Ledger hardware wallets. Please don't u
 **New:**
 
 ```
-Send PIV to a normal address in your PIVX Core wallet (it starts with D) and wait for 600 confirmations, which takes about 10 hours. Then unlock the wallet for staking, and leave it open and online. Coins on a SHIELD address don't stake. The more coins you stake, the more often you're likely to get a reward, but rewards aren't guaranteed.
+Send PIV to a normal address in your PIVX Core wallet (it starts with D) and wait for 600 confirmations, which takes about 10 hours. Then click the padlock, choose "Staking Only", and leave the wallet open and online. Don't choose "Unlock Wallet" for this, because then anybody at your computer could send your coins. Coins on a SHIELD address don't stake. The more coins you stake, the more often you're likely to get a reward, but rewards aren't guaranteed.
 ```
 
 **Why:** The [600 confirmations](https://pivx.org/coin-specs) are missing, and SHIELD staking is [still to come](https://pivx.org/roadmap).
