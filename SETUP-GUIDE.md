@@ -14,7 +14,7 @@ For anyone who wants to run one of the services PIVX could lose. You don't need 
 
 **Start with a DNS seeder.** New users notice that one straight away.
 
-**Every server needs two people:** one to run it, and one who can take over. [Part 4](#part-4-give-a-second-person-access) shows how. To say what you're setting up, use the [sign-up issue](../../labels/sign-up) or the forum.
+**Every server needs two people:** one to run it, and one who can step in. [Part 4](#part-4-give-a-second-person-access) shows how. To say what you're setting up, use the [sign-up issue](../../labels/sign-up) or the forum.
 
 ## What you need
 
@@ -168,7 +168,7 @@ It ends with the address, user name and password that people need. **That login 
 
 **5. Share it, once it's listed ([Part 5](#part-5-keep-it-running)).** Post the address and login on the forum. Tell people to only add servers from [servers.json](server-scripts/servers.json), and to check the fee before they send. A bad server could suggest a very high fee, and can see which masternodes they look up.
 
-We'll ask for new servers to be built into SPMT and PET4L, but nobody has agreed to that yet.
+New servers aren't built into SPMT and PET4L, so people add them by hand. The people who look after those tools decide if that changes.
 
 ## Part 4: Give a second person access
 
@@ -192,7 +192,7 @@ Give them a way to change the DNS records too, or they can't move the service if
 
 The server restarts anything that stops, installs its own security updates, and restarts after a crash.
 
-- **Ask for it to be listed** in [servers.json](server-scripts/servers.json) and [JOBS.md](JOBS.md). Say its name, who runs it and who can take over, in the [sign-up issue](../../labels/sign-up) or on the forum. Someone else checks who runs it before it goes on the list. After that it's [checked every hour](server-scripts/README.md#when-something-goes-wrong).
+- **Ask for it to be listed** in [servers.json](server-scripts/servers.json) and [JOBS.md](JOBS.md). Say its name, who runs it and who can step in, in the [sign-up issue](../../labels/sign-up) or on the forum. Someone else checks who runs it before it goes on the list. After that it's [checked every hour](server-scripts/README.md#when-something-goes-wrong).
 - **Update PIVX when a new version comes out.** It doesn't update itself. When these scripts have the new version, run this on a wallet server:
   ```
   cd ~/pivx-infrastructure/server-scripts && git pull && sudo bash 2-install-node.sh && sudo systemctl restart pivxd
@@ -215,4 +215,4 @@ Still stuck? Ask in [an issue](../../issues) or on the forum, and paste the mess
 
 ## The rest of Fuzzbawls' list
 
-They looked after a lot more: Mac signing, Ubuntu and Snap packages, translations, checking code and more. We're planning as if all of it needs somebody new. Those jobs need people rather than a server, and they're in [JOBS.md](JOBS.md).
+They look after a lot more: Mac signing, Ubuntu and Snap packages, translations, checking code and more. All of that stays theirs for as long as they want it. Each of those jobs could use a second person, and they're listed in [JOBS.md](JOBS.md).
