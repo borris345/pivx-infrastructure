@@ -12,7 +12,7 @@ Only masternodes can vote. A masternode needs 10,000 PIV, so most stakers have n
 
 Nothing in PIVX. These are two things that anybody can use:
 
-- **A rule from 2017.** Every block that your coins made in a fixed range is one vote. It follows [Tango](https://github.com/PIVX-Project/CDG/blob/master/Tango.md) by turtleflax, one of [four designs](../../../../blob/idea-list/ideas/staker-votes.md) that PIVX members wrote back then. The range is announced beforehand, and is normally 43,200 blocks, about a month.
+- **A rule from 2017.** Every block that your coins made in a fixed range is one vote. It follows [Tango](https://github.com/PIVX-Project/CDG/blob/master/Tango.md) by turtleflax, one of [four designs](../governance.md#pivx-already-has-four-designs) that PIVX members wrote back then. The range is announced beforehand, and is normally 43,200 blocks, about a month.
 - **A small new script that counts,** [count.py](count.py). Anybody with a PIVX node can run it on the same list of votes and get the same result.
 
 You vote by signing a text with your address. That proves the address is yours, without moving any coins. With cold staking, a service makes the blocks with your coins, but **you** vote. The service can't.
