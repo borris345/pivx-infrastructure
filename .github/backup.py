@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = os.environ.get("GITHUB_REPOSITORY", "")
@@ -29,7 +30,12 @@ def run(*command):
 
 
 def ask(path, every_page=False):
-    r = run("gh", "api", *(["--paginate", "--slurp"] if every_page else []), path)
+    """GitHub gives up on a page that takes it more than about 10 seconds. Then this asks again, for shorter pages."""
+    for size in (100, 50, 20):
+        r = run("gh", "api", *(["--paginate", "--slurp"] if every_page else []), path.replace("per_page=100", f"per_page={size}"))
+        if "(HTTP 5" not in r.stderr:
+            break
+        time.sleep(15)
     if r.returncode:
         raise LookupError(r.stderr.strip()[:200])
     found = json.loads(r.stdout)

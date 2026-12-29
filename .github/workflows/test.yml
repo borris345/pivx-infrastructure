@@ -29,6 +29,7 @@ jobs:
       - run: python3 server-scripts/tests/test_rpc_filter.py
       - run: python3 .github/tests/test_watch.py
       - run: python3 .github/tests/test_explained.py
+      - run: python3 .github/tests/test_backup.py
       - run: python3 server-scripts/tests/test_check_budget.py
       - name: The server check runs (it may find problems, but it must not break)
         run: python3 server-scripts/check-servers.py server-scripts/servers.json --list /tmp/list || test -e /tmp/list
