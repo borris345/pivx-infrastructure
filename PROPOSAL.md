@@ -26,11 +26,10 @@ Whoever looks after PIVX's GitHub, releases, domain, website and forum keeps doi
 |---|---|---|
 | DNS seeders | [name] | [name] |
 | SPMT/PET4L servers | [name] | [name] |
-| Monthly budget submission | [name] | [name] |
 
 ## Cost
 
-[amount] PIV a month for [number] months, for servers, domains and signing accounts. Paid to [address], which [name] holds. PIVX can't pay a proposal to an address that several people control together yet, so [name] sends it on within [number] days to an address that needs [2 of 3] people: [address], held by [names]. Receipts, and how much is left, are posted on the forum within 7 days of every payout. The price includes the server costs for 60 days after the last payment, so nobody has to stop without notice. Anything left after that goes to whoever carries on, or comes off the next proposal. Developer pay is not included.
+[amount] PIV a month for [number] months, for these servers and their domains. Paid to [address], which [name] holds. PIVX can't pay a proposal to an address that several people control together yet, so [name] sends it on within [number] days to an address that needs [2 of 3] people: [address], held by [names]. Receipts, and how much is left, are posted on the forum within 7 days of every payout. The price includes the server costs for 60 days after the last payment, so nobody has to stop without notice. Anything left after that goes to whoever carries on, or comes off the next proposal. Developer pay is not included.
 
 ## Fuzzbawls
 
