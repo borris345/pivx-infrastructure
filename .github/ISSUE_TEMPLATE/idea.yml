@@ -1,6 +1,6 @@
 name: A new idea
 description: Something that would make PIVX better
-labels: [needs checking]
+labels: [idea]
 body:
   - type: textarea
     attributes:
