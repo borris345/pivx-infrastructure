@@ -90,7 +90,7 @@ Wait until there are 100 newer blocks. Before that, the last blocks can still be
 
 ## Everybody gets a say
 
-This grew out of a suggestion from the PIVX community in December 2026. It's only a proposal and only advice. Nobody is in charge, and the official vote doesn't change.
+A PIVX member suggested this in a chat in December 2026. They aren't named here, because we don't know if they'd want that. It's only a proposal and only advice. Nobody is in charge, and the official vote doesn't change.
 
 It counts masternodes, stakers and people paid from the budget together, over one budget cycle: 43,200 blocks, about a month.
 
