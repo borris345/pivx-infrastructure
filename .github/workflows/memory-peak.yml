@@ -1,0 +1,44 @@
+# Does PIVX need less memory during the first sync if it throws old zPIV spends away sooner? See ideas/memory/coinspend-cache.patch.
+# PIVX as it is now was measured on 29 December 2026, see ideas/memory/README.md. So only the new version runs here, for 45 minutes.
+name: Memory during the first sync
+on:
+  workflow_dispatch: # only by hand, and only once this file is in main
+permissions:
+  contents: read
+env:
+  PIVX: 21415de22c8b85b784e1e080cd1a6f78a4aa9b3b # master, 21 December 2026
+  LIBRARIES: >-
+    libevent-dev libboost-system1.74-dev libboost-filesystem1.74-dev libboost-chrono1.74-dev libboost-test1.74-dev
+    libboost-thread1.74-dev libzmq3-dev libgmp-dev libsodium-dev libdb-dev libdb++-dev
+
+jobs:
+  peak:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: {ref: idea-faster-sync, path: faster, persist-credentials: false} # so that it gets past the zPIV years in time
+      - uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: "${{ env.PIVX }}", path: core, persist-credentials: false}
+      - name: Build PIVX with the change
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends ccache build-essential autoconf automake libtool pkg-config bsdmainutils $LIBRARIES
+          export PATH="/usr/lib/ccache:$PATH"
+          cd core
+          patch -p1 < ../ideas/memory/memory-info.patch
+          patch -p1 < ../faster/ideas/faster-sync/reuse-sapling-root.patch
+          patch -p1 < ../ideas/memory/coinspend-cache.patch
+          ./autogen.sh > /dev/null
+          ./configure --enable-online-rust --without-gui --disable-bench --with-incompatible-bdb --without-miniupnpc --without-natpmp > /tmp/configure.txt 2>&1 || { tail -40 /tmp/configure.txt; exit 1; }
+          make -j4 -C src pivxd pivx-cli > /tmp/make.txt 2>&1 || { tail -60 /tmp/make.txt; exit 1; }
+          cp src/pivxd /tmp/pivxd-changed && cp src/pivx-cli /tmp/
+          cd .. && sed -n '/^VERSION=/,/^ln -sfn/p' server-scripts/2-install-node.sh > /tmp/get.sh
+          sudo bash -c 'fail() { echo "$*"; exit 1; }; set -euo pipefail; . /tmp/get.sh'
+      - name: Sync for 45 minutes
+        shell: bash
+        run: python3 ideas/memory/long.py /tmp/pivxd-changed 45 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: minutes, path: /tmp/long.csv}

@@ -1,0 +1,23 @@
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -51,6 +51,9 @@
+ #include "zpiv/zpivmodule.h"
+ 
+ #include <future>
++#ifdef __GLIBC__
++#include <malloc.h>
++#endif
+ 
+ #include <boost/algorithm/string/replace.hpp>
+ #include <boost/thread.hpp>
+@@ -1828,6 +1831,10 @@
+                 return AbortNode(state, "Failed to commit EvoDB");
+             }
+             nLastFlush = nNow;
++#ifdef __GLIBC__
++            // The cache is empty now. Without this, the C library keeps its memory until the program stops.
++            malloc_trim(0);
++#endif
+             // Update money supply on memory, reading data from disk
+             if (!ShutdownRequested() && !IsInitialBlockDownload()) {
+                 MoneySupply.Update(pcoinsTip->GetTotalAmount(), chainActive.Height());

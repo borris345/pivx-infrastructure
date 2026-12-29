@@ -1,0 +1,26 @@
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -1717,17 +1717,19 @@
+             pindex->nHeight < consensus.height_last_ZC_AccumCheckpoint) {
+         // Legacy Zerocoin DB: If Accumulators Checkpoint is changed, cache the checksums
+         CacheAccChecksum(pindex, true);
+-        // Clean coinspends cache every 50k blocks, so it does not grow unnecessarily
+-        if (pindex->nHeight % 50000 == 0) {
+-            ZPIVModule::CleanCoinSpendsCache();
+-        }
+     } else if (accumulatorCache && pindex->nHeight > consensus.height_last_ZC_AccumCheckpoint + 100) {
+         // 100 blocks After last Checkpoint block, wipe the checksum database and cache
+         accumulatorCache->Wipe();
+         accumulatorCache.reset();
+         ZPIVModule::CleanCoinSpendsCache();
+     }
+ 
++    // A zerocoin spend is only needed again while its own block is being checked, and one of them can take 40 kB here.
++    // So empty this cache every 1000 blocks: also before UPGRADE_ZC_V2, and for the public spends that came later.
++    if (pindex->nHeight % 1000 == 0) {
++        ZPIVModule::CleanCoinSpendsCache();
++    }
++
+     // 100 blocks after the last invalid out, clean the map contents
+     if (pindex->nHeight == consensus.height_last_invalid_UTXO + 100) {
+         invalid_out::setInvalidOutPoints.clear();

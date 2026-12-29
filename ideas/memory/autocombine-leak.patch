@@ -1,0 +1,55 @@
+--- a/src/wallet/wallet.cpp
++++ b/src/wallet/wallet.cpp
+@@ -4134,14 +4134,14 @@
+         unsigned int txSizeEstimate = 90;
+ 
+         //find masternode rewards that need to be combined
+-        CCoinControl* coinControl = new CCoinControl();
++        CCoinControl coinControl;
+         CAmount nTotalRewardsValue = 0;
+         for (const COutput& out : vCoins) {
+             if (!out.fSpendable)
+                 continue;
+ 
+             COutPoint outpt(out.tx->GetHash(), out.i);
+-            coinControl->Select(outpt);
++            coinControl.Select(outpt);
+             vRewardCoins.push_back(out);
+             nTotalRewardsValue += out.Value();
+ 
+@@ -4158,7 +4158,7 @@
+         }
+ 
+         //if no inputs found then return
+-        if (!coinControl->HasSelected())
++        if (!coinControl.HasSelected())
+             continue;
+ 
+         //we cannot combine one coin with itself
+@@ -4175,7 +4175,7 @@
+             LogPrintf("AutoCombineDust: failed to extract destination\n");
+             continue;
+         }
+-        coinControl->destChange = destMyAddress;
++        coinControl.destChange = destMyAddress;
+ 
+         // Create the transaction and commit it to the network
+         CTransactionRef wtx;
+@@ -4190,7 +4190,7 @@
+         {
+             // For now, CreateTransaction requires cs_main lock.
+             LOCK2(cs_main, cs_wallet);
+-            if (!CreateTransaction(vecSend, wtx, keyChange, nFeeRet, nChangePosInOut, strErr, coinControl,
++            if (!CreateTransaction(vecSend, wtx, keyChange, nFeeRet, nChangePosInOut, strErr, &coinControl,
+                                    true, false, CAmount(0))) {
+                 LogPrintf("AutoCombineDust createtransaction failed, reason: %s\n", strErr);
+                 continue;
+@@ -4208,8 +4208,6 @@
+         }
+ 
+         LogPrintf("AutoCombineDust sent transaction. Fee=%d, Total value=%d, Sending=%d\n", nFeeRet, nTotalRewardsValue, vecSend[0].nAmount);
+-
+-        delete coinControl;
+     }
+ }
+ 
