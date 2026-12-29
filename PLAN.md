@@ -30,7 +30,7 @@ Some people want masternode votes to decide everything. Others say that votes ar
 |---|---|---|
 | **People who do the work** | They keep what they run, and decide how it's done | The three requests above |
 | **Masternode owners** | The same votes about money as today, and services that don't disappear overnight | To see a vote about anything else as advice |
-| **Stakers** | Nothing yet. But [a vote where everybody gets a say](../../blob/idea-list/ideas/staker-votes.md) works in a private test network now. That page also has an idea for much later, where those votes would count for money too. It would need a network upgrade, and it isn't part of this proposal | To start with a vote that's only advice |
+| **Stakers** | Nothing yet. But [a vote where everybody gets a say](../../blob/idea-staker-vote/ideas/governance.md) works in a private test network now. That page also has an idea for much later, where those votes would count for money too. It would need a network upgrade, and it isn't part of this proposal | To start with a vote that's only advice |
 
 **What if somebody says no?** Then that's their choice. Nobody can be forced, and this proposal doesn't try to. Masternode owners can already ask about these things before they vote, and everybody decides for themselves. That needs no new rule.
 
