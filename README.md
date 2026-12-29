@@ -14,15 +14,16 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 |---|---|
 | [SETUP-GUIDE.md](SETUP-GUIDE.md) | **Start here to run a server.** Every step, for people who don't write code |
 | [PLAN.md](PLAN.md) | **The proposal.** What could break, and what could be done about it |
+| [The ideas](../../issues?q=is%3Aopen+label%3Aidea) | **Seven ideas to talk about,** each in its own pull request: how people could work together, a much faster first sync, a node's memory, a list of improvements, a vote where everybody gets a say, ready-made changes for pivx.org, and what PIVX already has |
 | [JOBS.md](JOBS.md) | What people do for PIVX, and where a second person is needed |
 | [BUDGET-FINALIZATION.md](BUDGET-FINALIZATION.md) | **Urgent, needed from 5 January.** How to make sure proposals get paid |
 | [server-scripts](server-scripts) | Scripts that secure a server and set up each service |
 | [PROPOSAL.md](PROPOSAL.md) | Draft proposal for masternode owners |
-| [FORKS.md](FORKS.md) | Which PIVX repositories have been copied, and which still need to be |
+| [FORKS.md](FORKS.md) | Backup copies of PIVX's repositories, in case an original is ever lost |
 
 ## How to help
 
-- **Take a job.** You don't need to be a developer for a lot of them. Pick one in [JOBS.md](JOBS.md) and say so in the [sign-up issue](../../labels/sign-up), or on the [forum](https://forum.pivx.org) if you don't use GitHub.
+- **Be a second person for something.** You don't need to be a developer for a lot of it. Look in [JOBS.md](JOBS.md), and say what you'd like to help with in the [sign-up issue](../../labels/sign-up), or on the [forum](https://forum.pivx.org) if you don't use GitHub. The people who do these jobs now keep them.
 - **Check something.** Read a script or a page and tell us what's wrong: open an [issue](../../issues), or send a pull request with the fix.
 - **Try a script** on a test server and say what happened, even if it worked.
 
@@ -32,14 +33,14 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 
 - **Every pull request and every fix explains itself in plain words:** what's wrong today, what changes, the drawbacks, and how it was tested. An automatic check looks for all four.
 - **Keeping PIVX running** (these server scripts and guides) goes in as soon as the automatic tests pass, because it's needed quickly.
-- **New ideas, and every change to a wallet or PIVX Core,** even an urgent one, wait as [pull requests](../../pulls?q=is%3Aopen+label%3A%22needs+checking%22) until someone else has checked them. Nobody approves their own.
+- **New ideas, and every change to a wallet or PIVX Core,** even an urgent one, wait as [pull requests](../../pulls?q=is%3Aopen+label%3Aidea) until someone else has checked them. Nobody approves their own.
 - **This project has the problem it's about:** only one person can let changes in. If they're away, everything waits. So it needs more owners too.
 - **A new name in [servers.json](server-scripts/servers.json)** waits until someone else has checked who runs it, because people trust that list.
 
 ## Before a server goes live
 
 1. At least two people, not counting whoever wrote it, have read the script and run it on a test server.
-2. Every service has one person running it and a second person who can take over.
+2. Every service has one person running it and a second person who can step in.
 3. No server holds coins, wallet keys or masternode keys.
 
 The scripts and text here can be used by anyone, under the [MIT licence](LICENSE).
