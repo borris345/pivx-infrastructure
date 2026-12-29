@@ -32,7 +32,7 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 ## How changes get in
 
 - **Every pull request and every fix explains itself in plain words:** what's wrong today, what changes, the drawbacks, and how it was tested. An automatic check looks for all four.
-- **Keeping PIVX running** (these server scripts and guides) goes in as soon as the automatic tests pass, because it's needed quickly.
+- **Keeping PIVX running** (these server scripts and guides) goes in as soon as the automatic tests pass, because it's needed quickly. A script from somebody new also needs a person who can read code.
 - **New ideas, and every change to a wallet or PIVX Core,** even an urgent one, wait as [pull requests](../../pulls?q=is%3Aopen+label%3Aidea) until someone else has checked them. Nobody approves their own.
 - **This project has the problem it's about:** only one person can let changes in. If they're away, everything waits. So it needs more owners too.
 - **A new name in [servers.json](server-scripts/servers.json)** waits until someone else has checked who runs it, because people trust that list.
