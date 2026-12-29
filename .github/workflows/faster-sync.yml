@@ -1,0 +1,82 @@
+# Builds PIVX Core with and without the change in ideas/faster-sync, times both on real blocks, and checks that they agree.
+name: Measure faster sync
+# It takes about an hour, so it only runs when the code changes, not when only the text does.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: faster-sync-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PIVX: 21415de22c8b85b784e1e080cd1a6f78a4aa9b3b # master, 21 December 2026
+  LIBRARIES: >-
+    libevent-dev libboost-system1.74-dev libboost-filesystem1.74-dev libboost-chrono1.74-dev libboost-test1.74-dev
+    libboost-thread1.74-dev libzmq3-dev libgmp-dev libsodium-dev libdb-dev libdb++-dev
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: "${{ env.PIVX }}", path: core, persist-credentials: false}
+      - name: Build PIVX as it is now, then with the change
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends ccache build-essential autoconf automake libtool pkg-config bsdmainutils $LIBRARIES
+          export PATH="/usr/lib/ccache:$PATH"
+          cd core
+          ./autogen.sh > /dev/null
+          ./configure --enable-online-rust --without-gui --disable-bench --with-incompatible-bdb --without-miniupnpc --without-natpmp > /tmp/configure.txt 2>&1 || { tail -40 /tmp/configure.txt; exit 1; }
+          make -j4 -C src pivxd pivx-cli > /tmp/make.txt 2>&1 || { tail -60 /tmp/make.txt; exit 1; }
+          mkdir /tmp/built && cp src/pivxd /tmp/built/pivxd-now && cp src/pivx-cli /tmp/built/
+          patch -p1 < ../ideas/faster-sync/reuse-sapling-root.patch
+          make -j4 -C src pivxd test/test_pivx > /tmp/make2.txt 2>&1 || { tail -60 /tmp/make2.txt; exit 1; }
+          cp src/pivxd /tmp/built/pivxd-changed && cp src/test/test_pivx /tmp/built/
+          # Two versions with a mistake in them, to prove that the new test notices it.
+          mistake() { # name, right line, wrong line
+            cp src/validation.cpp /tmp/right.cpp
+            [ "$(grep -cF "$2" src/validation.cpp)" = 1 ] || { echo "can't make the mistake $1"; exit 1; }
+            python3 -c 'import sys; p = "src/validation.cpp"; s = open(p).read(); open(p, "w").write(s.replace(sys.argv[1], sys.argv[2]))' "$2" "$3"
+            make -j4 -C src pivxd > /tmp/make3.txt 2>&1 || { tail -40 /tmp/make3.txt; exit 1; }
+            cp src/pivxd "/tmp/built/pivxd-$1" && cp /tmp/right.cpp src/validation.cpp
+          }
+          mistake no-check 'if (block.hashFinalSaplingRoot != sapling_root) {' 'if (false) {'
+          mistake never-again 'fSaplingTreeChanged = true;' 'fSaplingTreeChanged = false;'
+      - uses: actions/upload-artifact@v7
+        with: {name: built, path: /tmp/built, retention-days: 3}
+
+  own-tests:
+    name: PIVX's own tests pass with the change
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps: &steps
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: "${{ env.PIVX }}", path: core, persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {name: built, path: /tmp}
+      - name: Get what a node needs to start
+        run: |
+          sudo apt-get update -q && sudo apt-get install -q -y --no-install-recommends $LIBRARIES python3-plyvel jq
+          sed -n '/^VERSION=/,/^ln -sfn/p' server-scripts/2-install-node.sh > /tmp/get.sh
+          sudo bash -c 'fail() { echo "$*"; exit 1; }; set -euo pipefail; . /tmp/get.sh'
+          mkdir -p ~/.pivx-params && cp /opt/pivx/share/pivx/*.params ~/.pivx-params/
+          chmod +x /tmp/pivxd-* /tmp/pivx-cli /tmp/test_pivx
+      - name: Check
+        run: bash ideas/faster-sync/check.sh "${{ matrix.network || 'own-tests' }}" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  time:
+    name: Real blocks from the ${{ matrix.network }} network
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        network: [main, test]
+    steps: *steps

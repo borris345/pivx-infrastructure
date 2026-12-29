@@ -1,0 +1,42 @@
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -1527,7 +1527,11 @@
+ 
+     // Sapling
+     SaplingMerkleTree sapling_tree;
+-    assert(view.GetSaplingAnchorAt(view.GetBestAnchor(), sapling_tree));
++    // The tree is stored under its root, so the root is already known. Calculating it takes 32
++    // Pedersen hashes, so only do that for a block that adds to the tree. Most blocks don't.
++    uint256 sapling_root = view.GetBestAnchor();
++    assert(view.GetSaplingAnchorAt(sapling_root, sapling_tree));
++    bool fSaplingTreeChanged = false;
+ 
+     std::vector<PrecomputedTransactionData> precomTxData;
+     precomTxData.reserve(block.vtx.size()); // Required so that pointers to individual precomTxData don't get invalidated
+@@ -1606,6 +1610,7 @@
+             for(const OutputDescription &outputDescription : tx.sapData->vShieldedOutput) {
+                 sapling_tree.append(outputDescription.cmu);
+             }
++            fSaplingTreeChanged = true;
+         }
+ 
+         vPos.emplace_back(tx.GetHash(), pos);
+@@ -1613,13 +1618,16 @@
+     }
+ 
+     // Push new tree anchor
+-    view.PushAnchor(sapling_tree);
++    if (fSaplingTreeChanged) {
++        view.PushAnchor(sapling_tree);
++        sapling_root = view.GetBestAnchor();
++    }
+ 
+     // Verify header correctness
+     if (isV5UpgradeEnforced) {
+         // If Sapling is active, block.hashFinalSaplingRoot must be the
+         // same as the root of the Sapling tree
+-        if (block.hashFinalSaplingRoot != sapling_tree.root()) {
++        if (block.hashFinalSaplingRoot != sapling_root) {
+             return state.DoS(100,
+                              error("ConnectBlock(): block's hashFinalSaplingRoot is incorrect (should be Sapling tree root)"),
+                              REJECT_INVALID, "bad-sapling-root-in-block");

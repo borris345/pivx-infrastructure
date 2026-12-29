@@ -1,0 +1,58 @@
+# Times a whole first sync of the main network with the change in ideas/faster-sync.
+# It takes hours, so it never starts by itself: only by hand, and only once this file is in main.
+name: Time a whole first sync
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PIVX: 21415de22c8b85b784e1e080cd1a6f78a4aa9b3b # master, 21 December 2026
+  LIBRARIES: >-
+    libevent-dev libboost-system1.74-dev libboost-filesystem1.74-dev libboost-chrono1.74-dev libboost-test1.74-dev
+    libboost-thread1.74-dev libzmq3-dev libgmp-dev libsodium-dev libdb-dev libdb++-dev
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: "${{ env.PIVX }}", path: core, persist-credentials: false}
+      - name: Build PIVX as it is now, then with the change
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends ccache build-essential autoconf automake libtool pkg-config bsdmainutils $LIBRARIES
+          export PATH="/usr/lib/ccache:$PATH"
+          cd core
+          ./autogen.sh > /dev/null
+          ./configure --enable-online-rust --without-gui --disable-bench --with-incompatible-bdb --without-miniupnpc --without-natpmp > /tmp/configure.txt 2>&1 || { tail -40 /tmp/configure.txt; exit 1; }
+          make -j4 -C src pivxd pivx-cli > /tmp/make.txt 2>&1 || { tail -60 /tmp/make.txt; exit 1; }
+          mkdir /tmp/built && cp src/pivxd /tmp/built/pivxd-now && cp src/pivx-cli /tmp/built/
+          patch -p1 < ../ideas/faster-sync/reuse-sapling-root.patch
+          make -j4 -C src pivxd > /tmp/make2.txt 2>&1 || { tail -60 /tmp/make2.txt; exit 1; }
+          cp src/pivxd /tmp/built/pivxd-changed
+      - uses: actions/upload-artifact@v7
+        with: {name: whole-sync-programs, path: /tmp/built, retention-days: 3}
+
+  sync:
+    name: A whole first sync, ${{ matrix.version }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 359
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [changed] # PIVX as it is now was timed on 29 December 2026. Compare with that base, in ideas/faster-sync/README.md
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: whole-sync-programs, path: /tmp}
+      - name: Sync from other nodes
+        run: |
+          df -h /tmp
+          sudo apt-get update -q && sudo apt-get install -q -y --no-install-recommends $LIBRARIES
+          sed -n '/^VERSION=/,/^ln -sfn/p' server-scripts/2-install-node.sh > /tmp/get.sh
+          sudo bash -c 'fail() { echo "$*"; exit 1; }; set -euo pipefail; . /tmp/get.sh'
+          chmod +x /tmp/pivxd-* /tmp/pivx-cli
+          python3 ideas/faster-sync/whole.py "/tmp/pivxd-${{ matrix.version }}" 335
