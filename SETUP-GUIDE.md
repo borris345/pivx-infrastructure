@@ -14,7 +14,7 @@ For anyone who wants to run one of the services PIVX could lose. You don't need 
 
 **Start with a DNS seeder.** New users notice that one straight away.
 
-**Every server needs two people:** one to run it, and one who can step in. [Part 4](#part-4-give-a-second-person-access) shows how. To say what you're setting up, use the [sign-up issue](../../labels/sign-up) or the forum.
+**Every service needs a second person who can step in.** The best way is a second server, run by somebody else with their own login. Sharing one new server is the exception, and [Part 4](#part-4-give-a-second-person-access) shows how. Nobody is asked to share a server they already run. To say what you're setting up, use the [sign-up issue](../../labels/sign-up) or the forum.
 
 ## What you need
 
