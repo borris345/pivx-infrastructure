@@ -46,7 +46,7 @@ Tango can be tried first because it needs no change to PIVX, and one coin [can't
 
 ## A bigger idea: everybody gets a say
 
-This grew out of a suggestion from the PIVX community in December 2026. Stakers, masternodes and people paid from the budget would all vote on a proposal together. It is only a proposal, nobody is in charge, and at first the result would only be advice.
+A PIVX member suggested this in a chat in December 2026. They aren't named here, because we don't know if they'd want that. Stakers, masternodes and people paid from the budget would all vote on a proposal together. It is only a proposal, nobody is in charge, and at first the result would only be advice.
 
 Everything is counted over one full budget month ([43,200 blocks](https://github.com/PIVX-Project/PIVX/blob/af60f19642c6356061049df253e8036e81879f4e/src/chainparams.cpp#L230)). **20 blocks made by your coins are one vote, and so is 10,000 PIV paid to you from the budget.**
 
