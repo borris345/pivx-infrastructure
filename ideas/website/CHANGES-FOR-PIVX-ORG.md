@@ -81,7 +81,7 @@ PET4L is a tool from PIVX developers for Ledger hardware wallets. Please don't u
 **New:**
 
 ```
-Send PIV to a normal address in your PIVX Core wallet (it starts with D) and wait for 600 confirmations, which takes about 10 hours. Then click the padlock, choose "Staking Only", and leave the wallet open and online. Don't choose "Unlock Wallet" for this, because then anybody at your computer could send your coins. Coins on a SHIELD address don't stake. The more coins you stake, the more often you're likely to get a reward, but rewards aren't guaranteed.
+Send PIV to a normal address in your PIVX Core wallet (it starts with D) and wait for 600 confirmations, which takes about 10 hours. Then click the padlock. If your wallet has no password yet, it asks you to set one first. Write it down, because without it you lose your coins. Click the padlock again, choose "Staking Only", and leave the wallet open and online. Don't choose "Unlock Wallet" for this, because then anybody at your computer could send your coins. Coins on a SHIELD address don't stake. The more coins you stake, the more often you're likely to get a reward, but rewards aren't guaranteed.
 ```
 
 **Why:** The [600 confirmations](https://pivx.org/coin-specs) are missing, and SHIELD staking is [still to come](https://pivx.org/roadmap).
