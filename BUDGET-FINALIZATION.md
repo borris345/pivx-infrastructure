@@ -25,9 +25,9 @@ Anyone can check. **Before you pay, check both places,** because a wallet that i
 - Open <https://explorer.pivx.org/api/v2/finalizedbudgets>. `{}` means nobody has submitted it yet.
 - In a synced PIVX wallet, open the debug console and type `mnfinalbudget show`.
 
-**It's done when you see a budget starting at block 5,745,600 with at least 167 votes.** A good list gets there within about an hour.
+**It's done when you see a budget starting at block 5,745,600 with more than 167 votes.** A good list gets there within about an hour.
 
-**These are not the votes you cast on proposals.** Masternodes check the submitted list by themselves, and vote for it if it matches the proposals they see passing. Owners don't have to do anything. It needs more than 5% of masternodes, about 167 of 3,339.
+**These are not the votes you cast on proposals.** Masternodes check the submitted list by themselves, and vote for it if it matches the proposals they see passing. Owners don't have to do anything. It needs more than 5% of masternodes. With 3,340 of them, that's 168 or more.
 
 It shows which transaction paid the fee, but not who sent it. So whoever does it should post that transaction on the forum.
 
@@ -36,7 +36,7 @@ For a guide to timing: the fee for December's payout was paid 29 blocks after su
 ## How to do it
 
 1. **Use PIVX Core 5.6.1,** only from [the official downloads](https://github.com/PIVX-Project/PIVX/releases/tag/v5.6.1), on a computer that can stay on from 4 January until the payout. If the wallet is new, start by 2 January, because it can take a day to sync.
-2. **Use a separate wallet,** not your main one. Send about 20 PIV to a normal address in it, not a shielded one.
+2. **Use a separate wallet,** not your main one. The easy way is a computer that never had your PIVX wallet on it, or a new user account on your computer. **Never move, rename or delete `wallet.dat` to get an empty wallet,** because that file holds your coins. If you can't make a separate wallet, please leave this to somebody else. Send about 20 PIV to a normal address in the new wallet, not a shielded one.
 3. **Set a password.** Click the padlock at the top of the wallet, which says *Wallet Unencrypted*, and write the password down. Without one the wallet can't be locked, and it pays by itself as soon as submissions open.
 4. **Add these lines** to `pivx.conf`, then restart the wallet:
    ```
@@ -47,8 +47,9 @@ For a guide to timing: the fee for December's payout was paid 29 blocks after su
 5. **Let it sync fully, and check that the padlock says *Wallet Locked*.** Unlocked for staking isn't good enough, because then it can still pay.
 6. **On the morning of 5 January, check both places above.** If somebody has already done it, you're finished.
 7. **If not, check your list.** Type `getbudgetprojection` in the debug console. It shows the proposals your wallet will send. If someone else's wallet shows different proposals, don't unlock yet.
-8. **Unlock the wallet** for everything, not only for staking. At the next block it pays the 5 PIV, waits for 6 confirmations, then sends the budget by itself.
-9. **After about 10 minutes, check that it's there. Then lock the wallet again straight away,** and post the transaction on the forum. If it stays unlocked, it can spend more of your PIV on fees.
+8. **Unlock the wallet.** Click the padlock and choose *Unlock Wallet*, not *Staking Only*. At the next block it pays the 5 PIV.
+9. **As soon as you see that payment, lock it again.** Click the padlock and choose *Lock Wallet*. If it stays unlocked, it can spend more of your PIV on fees. Leave PIVX Core open. After 6 confirmations it sends the budget by itself, also when it's locked.
+10. **After about 10 minutes, check that it's there,** and post the transaction on the forum. If it isn't there after half an hour, the list of passing proposals may have changed in between. Then do steps 8 and 9 once more, which costs another 5 PIV. If that doesn't help, keep the wallet locked and ask on the forum.
 
 **If you're the second person,** check at 12:00 UTC, and unlock only if it still hasn't been done.
 
