@@ -1,0 +1,93 @@
+--- a/src/rpc/misc.cpp
++++ b/src/rpc/misc.cpp
+@@ -26,6 +26,9 @@
+ #include "warnings.h"
+ 
+ #include <stdint.h>
++#ifdef HAVE_MALLOC_INFO
++#include <malloc.h>
++#endif
+ 
+ #include <univalue.h>
+ 
+@@ -725,16 +728,36 @@
+     return obj;
+ }
+ 
++#ifdef HAVE_MALLOC_INFO
++static std::string RPCMallocInfo()
++{
++    char* ptr = nullptr;
++    size_t size = 0;
++    FILE* f = open_memstream(&ptr, &size);
++    if (!f) return "";
++    malloc_info(0, f);
++    fclose(f);
++    if (!ptr) return "";
++    std::string rv(ptr, size);
++    free(ptr);
++    return rv;
++}
++#endif
++
+ UniValue getmemoryinfo(const JSONRPCRequest& request)
+ {
+     /* Please, avoid using the word "pool" here in the RPC interface or help,
+      * as users will undoubtedly confuse it with the other "memory pool"
+      */
+-    if (request.fHelp || request.params.size() != 0)
+-        throw std::runtime_error(
+-            "getmemoryinfo\n"
++    if (request.fHelp || request.params.size() > 1)
++        throw std::runtime_error(
++            "getmemoryinfo ( \"mode\" )\n"
+             "Returns an object containing information about memory usage.\n"
+-            "\nResult:\n"
++            "\nArguments:\n"
++            "1. \"mode\"    (string, optional, default=\"stats\") What kind of information is returned.\n"
++            "  - \"stats\" returns general statistics about memory usage in the daemon.\n"
++            "  - \"mallocinfo\" returns an XML string describing low-level heap state (only available if compiled with glibc 2.10+).\n"
++            "\nResult (mode \"stats\"):\n"
+             "{\n"
+             "  \"locked\": {               (json object) Information about locked memory manager\n"
+             "    \"used\": xxxxx,          (numeric) Number of bytes used\n"
+@@ -745,13 +768,27 @@
+             "    \"chunks_free\": xxxxx,   (numeric) Number unused chunks\n"
+             "  }\n"
+             "}\n"
++            "\nResult (mode \"mallocinfo\"):\n"
++            "\"<malloc version=\"1\">...\"\n"
+             "\nExamples:\n"
+             + HelpExampleCli("getmemoryinfo", "")
+             + HelpExampleRpc("getmemoryinfo", "")
+         );
+-    UniValue obj(UniValue::VOBJ);
+-    obj.pushKV("locked", RPCLockedMemoryInfo());
+-    return obj;
++
++    const std::string mode = request.params[0].isNull() ? "stats" : request.params[0].get_str();
++    if (mode == "stats") {
++        UniValue obj(UniValue::VOBJ);
++        obj.pushKV("locked", RPCLockedMemoryInfo());
++        return obj;
++    }
++    if (mode == "mallocinfo") {
++#ifdef HAVE_MALLOC_INFO
++        return RPCMallocInfo();
++#else
++        throw JSONRPCError(RPC_INVALID_PARAMETER, "mallocinfo is only available when compiled with glibc 2.10+");
++#endif
++    }
++    throw JSONRPCError(RPC_INVALID_PARAMETER, "unknown mode " + mode);
+ }
+ 
+ UniValue echo(const JSONRPCRequest& request)
+@@ -849,7 +886,7 @@
+ { //  category              name                      actor (function)         okSafe argNames
+   //  --------------------- ------------------------  -----------------------  ------ --------
+     { "control",            "getinfo",                &getinfo,                true,  {} }, /* uses wallet if enabled */
+-    { "control",            "getmemoryinfo",          &getmemoryinfo,          true,  {} },
++    { "control",            "getmemoryinfo",          &getmemoryinfo,          true,  {"mode"} },
+     { "control",            "mnsync",                 &mnsync,                 true,  {"mode"} },
+     { "control",            "spork",                  &spork,                  true,  {"name","value"} },
+ 
