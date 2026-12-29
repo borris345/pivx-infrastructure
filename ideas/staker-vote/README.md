@@ -124,4 +124,11 @@ Parts of a vote count too. 10,000 PIV that stake all month make about 20 blocks,
 
 **Why fees give no votes.** All fees of a month are very small, so somebody could buy most of those votes cheaply.
 
-The tests are [test_everyone.py](test_everyone.py) and [trial_everyone.py](trial_everyone.py).
+**How it was tested**
+
+- **With made-up blocks, payments and votes:** [test_everyone.py](test_everyone.py) has 51 tests, and all of them passed on 29 December 2026. We also made 96 mistakes in the script on purpose, and the tests noticed all of them.
+- **With real PIVX nodes:** [trial_everyone.py](trial_everyone.py) [passed](../../../../actions/workflows/staker-vote.yml) on 29 December 2026, with four PIVX 5.6.1 nodes in a private test network. A budget cycle has 144 blocks there. Masternodes, stakers and people paid from the budget voted on one proposal together, and the script's result was exactly the same as the test's own count. Two people saved the masternodes and got the same file. Another node, with the votes in another order, got the same result.
+- **What didn't count, as it should be:** a masternode whose deposit was too new, and five votes. For example one from the address that the proposal pays, and one from a staking service.
+- It hasn't been used on the real network yet.
+
+An AI assistant wrote this part too. A second one found a real way to cheat with a budget payment, and closed it. No person has checked it yet.
