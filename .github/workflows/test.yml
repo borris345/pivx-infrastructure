@@ -1,0 +1,188 @@
+# Runs every script on brand new Ubuntu servers, each time something changes and once a day.
+name: Test the scripts
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+    inputs:
+      practice:
+        description: Fail on purpose the first time, to check that Watch runs it again
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - if: inputs.practice && github.run_attempt == 1
+        run: echo "Failing on purpose. Watch should now run this again." && exit 1
+      - uses: actions/checkout@v7
+      - run: shellcheck --severity=warning .github/*.sh server-scripts/*.sh server-scripts/files/*.sh
+      - run: python3 server-scripts/tests/test_rpc_filter.py
+      - run: python3 .github/tests/test_watch.py
+      - run: python3 .github/tests/test_explained.py
+      - run: python3 server-scripts/tests/test_check_budget.py
+      - name: The server check runs (it may find problems, but it must not break)
+        run: python3 server-scripts/check-servers.py server-scripts/servers.json --list /tmp/list || test -e /tmp/list
+
+  wallet-server:
+    if: ${{ !inputs.practice }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Step 1 refuses to run without an SSH key
+        run: |
+          rm -f ~/.ssh/authorized_keys
+          if sudo bash server-scripts/1-secure-server.sh; then exit 1; fi
+      - name: Leave out updates for the hundreds of extra programs on GitHub's machines
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -q
+          apt-get -s upgrade | awk '$1 == "Inst" {print $2}' | grep -vE '^(openssh|openssl|libssl|ufw|unattended)' |
+            xargs -r sudo apt-mark hold > /dev/null
+      - name: Step 1, secure the server
+        timeout-minutes: 10
+        run: |
+          mkdir -p ~/.ssh && ssh-keygen -q -t ed25519 -N '' -f /tmp/key && cat /tmp/key.pub >> ~/.ssh/authorized_keys
+          # Pretend the server is still busy with its own updates for the first 15 seconds.
+          sudo python3 -c 'import fcntl, time; f = open("/var/lib/apt/lists/lock", "w"); fcntl.lockf(f, fcntl.LOCK_EX); time.sleep(15)' &
+          sleep 2
+          sudo bash server-scripts/1-secure-server.sh | tee /tmp/step1.txt
+          grep -q 'Not ready yet' /tmp/step1.txt
+          apt-mark showhold | xargs -r sudo apt-mark unhold > /dev/null
+          sudo sshd -T | tee /tmp/ssh.txt | grep -x 'passwordauthentication no'
+          grep -x 'permitrootlogin no' /tmp/ssh.txt
+          sudo ufw status verbose | tee /tmp/ufw.txt
+          grep -q 'deny (incoming)' /tmp/ufw.txt
+          [ "$(sysctl -n kernel.panic kernel.panic_on_oops | xargs)" = "10 1" ]
+          [ "$(timedatectl show -p Timezone --value)" = UTC ]
+      - name: A second person can get in, and can be removed again
+        run: |
+          sudo systemctl start ssh
+          sudo bash server-scripts/add-person.sh maria "$(cat /tmp/key.pub)"
+          login() { ssh -i /tmp/key -o StrictHostKeyChecking=no -o BatchMode=yes maria@127.0.0.1 "$@"; }
+          [ "$(login sudo -n whoami)" = root ]
+          if sudo bash server-scripts/add-person.sh other "not a key"; then exit 1; fi
+          sudo bash server-scripts/add-person.sh --remove maria
+          if login true; then exit 1; fi
+      - name: Step 2, install the node
+        timeout-minutes: 10
+        run: |
+          total() { awk '/^(MemTotal|SwapTotal)/ {kb += $2} END {print int(kb / 1048576)}' /proc/meminfo; }
+          before=$(total)
+          sudo MEMORY_GB=$((before + 3)) bash server-scripts/2-install-node.sh # pretend there's too little memory
+          [ "$(total)" -ge $((before + 2)) ] && [ "$(grep -c swapfile-pivx /etc/fstab)" = 1 ]
+          [ "$(sudo stat -c %a /swapfile-pivx)" = 600 ]
+      - name: Step 3, wallet server without a domain
+        run: sudo SKIP_HTTPS=1 bash server-scripts/3-wallet-server.sh wallet.example.org
+      - name: Allowed commands work, others are blocked
+        run: |
+          pass=$(sudo sed -n 's/^PUBLIC_PASSWORD=//p' /etc/pivx/filter.env)
+          ask() { curl -s -o /tmp/out -w '%{http_code}' -u "spmtUser:$pass" -d "{\"id\":1,\"method\":\"$1\",\"params\":[]}" http://127.0.0.1:8081/; }
+          for _ in $(seq 60); do [ "$(ask getblockcount)" = 200 ] && break; sleep 5; done
+          cat /tmp/out; [ "$(ask getblockcount)" = 200 ]
+          [ "$(ask stop)" = 403 ]
+          for m in $(python3 -c 'import sys; sys.path.insert(0, "server-scripts/files"); import rpc_filter; print(*rpc_filter.ALLOWED)'); do
+            if sudo pivx-node help "$m" | grep 'unknown command'; then exit 1; fi
+          done
+          [ "$(ask getnetworkinfo)" = 403 ]
+      - name: A frozen node gets restarted by itself
+        timeout-minutes: 10
+        run: |
+          before=$(systemctl show -p MainPID --value pivxd)
+          sudo systemctl kill -s STOP pivxd
+          for _ in 1 2 3; do sudo pivx-node-check 5; done
+          for _ in $(seq 60); do
+            now=$(systemctl show -p MainPID --value pivxd)
+            [ "$now" != "$before" ] && [ "$now" != 0 ] && sudo pivx-node getblockcount && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: The node gets one restart when the first download has finished
+        run: |
+          sudo mv /usr/local/bin/pivx-node /usr/local/bin/pivx-node.real
+          sudo tee /usr/local/bin/pivx-node > /dev/null <<'END'
+          #!/bin/sh
+          echo '"initial_block_downloading": false,'
+          END
+          sudo chmod 755 /usr/local/bin/pivx-node
+          pid() { systemctl show -p MainPID --value pivxd; }
+          before=$(pid)
+          sudo pivx-node-check
+          for _ in $(seq 60); do now=$(pid); [ "$now" != "$before" ] && [ "$now" != 0 ] && break; sleep 3; done
+          [ "$now" != "$before" ] && [ "$now" != 0 ]
+          sudo pivx-node-check && sleep 5
+          [ "$(pid)" = "$now" ]
+          sudo mv /usr/local/bin/pivx-node.real /usr/local/bin/pivx-node
+      - name: Running the scripts again changes nothing
+        run: |
+          before=$(sudo cat /etc/pivx/rpc.env /etc/pivx/filter.env | sha256sum)
+          sudo bash server-scripts/2-install-node.sh
+          [ "$(grep -c swapfile-pivx /etc/fstab)" = 1 ]
+          sudo SKIP_HTTPS=1 bash server-scripts/3-wallet-server.sh wallet.example.org
+          [ "$before" = "$(sudo cat /etc/pivx/rpc.env /etc/pivx/filter.env | sha256sum)" ]
+      - name: The nginx settings are valid
+        run: |
+          sudo apt-get install -q -y nginx ssl-cert
+          sed -e 's/DOMAIN/wallet.example.org/g' -e 's|/etc/letsencrypt/live/[^/]*/fullchain.pem|/etc/ssl/certs/ssl-cert-snakeoil.pem|' \
+            -e 's|/etc/letsencrypt/live/[^/]*/privkey.pem|/etc/ssl/private/ssl-cert-snakeoil.key|' \
+            server-scripts/files/wallet-server.nginx | sudo tee /etc/nginx/sites-enabled/wallet > /dev/null
+          sudo nginx -t
+      - if: failure()
+        run: sudo journalctl -u pivxd -u pivx-rpc-filter --no-pager | tail -50
+
+  dns-seeder:
+    if: ${{ !inputs.practice }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q
+      - name: Pretend that every existing seeder has been switched off
+        run: |
+          printf '0.0.0.0 %s\n' pivx.seed.fuzzbawls.pw pivx.seed2.fuzzbawls.pw dnsseed.liquid369.wtf \
+            pivx-testnet.seed.fuzzbawls.pw pivx-testnet.seed2.fuzzbawls.pw | sudo tee -a /etc/hosts
+      - name: It installs on a server with 2 GB of memory, part of which the system needs
+        timeout-minutes: 20
+        run: |
+          sudo systemd-run --quiet --scope -p MemoryMax=1400M -p MemorySwapMax=0 \
+            bash server-scripts/3-dns-seeder.sh seed.example.org ns.example.net you@example.org testnet-seed.example.org
+      - name: It gives out real nodes on both networks
+        run: |
+          ip=$(ip -4 route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+          for name in seed.example.org testnet-seed.example.org; do
+            # Only count real addresses, because dig also prints its error messages here.
+            for _ in $(seq 30); do n=$(dig +short @"$ip" "$name" A | grep -cE '^[0-9]+(\.[0-9]+){3}$' || true); [ "$n" -ge 3 ] && break; sleep 10; done
+            echo "$name gives out $n nodes"; [ "$n" -ge 3 ]
+          done
+      - name: A new wallet finds the network through it, with one line in its settings
+        timeout-minutes: 10
+        run: |
+          # Send questions about this one name to the new seeder, as the DNS records will do for everyone.
+          ip=$(ip -4 route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+          sudo mkdir -p /etc/systemd/resolved.conf.d
+          printf '[Resolve]\nDNS=%s\nDomains=~seed.example.org\n' "$ip" | sudo tee /etc/systemd/resolved.conf.d/seed.conf
+          sudo systemctl restart systemd-resolved
+          getent ahostsv4 seed.example.org | grep STREAM
+          sudo bash server-scripts/2-install-node.sh > /dev/null
+          sudo systemctl disable --now pivx-node-check.timer pivxd
+          mkdir /tmp/wallet
+          printf 'dnsseed=0\nlisten=0\naddnode=seed.example.org\n' > /tmp/wallet/pivx.conf
+          node() { "/opt/pivx/bin/$1" -datadir=/tmp/wallet "${@:2}"; }
+          node pivxd -daemon -paramsdir=/opt/pivx/share/pivx
+          for _ in $(seq 60); do n=$(node pivx-cli getconnectioncount 2>/dev/null || echo 0); [ "$n" -ge 3 ] && break; sleep 5; done
+          echo "connected to $n nodes, and at block $(node pivx-cli getblockcount)"
+          # Without the seeder it would fall back on the old list inside the wallet, and that doesn't count.
+          if grep 'Adding fixed seed nodes' /tmp/wallet/debug.log; then exit 1; fi
+          [ "$n" -ge 3 ]
+      - if: failure()
+        run: sudo journalctl -u seedcrystal --no-pager | tail -50; tail -50 /tmp/wallet/debug.log

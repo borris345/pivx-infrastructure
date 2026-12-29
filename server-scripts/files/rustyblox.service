@@ -1,0 +1,25 @@
+[Unit]
+Description=PIVX block explorer (rusty-blox)
+After=pivxd.service
+Wants=pivxd.service
+
+[Service]
+# Same user as the node, because only that user can read the blockchain files.
+# ProtectSystem means it can read them but not change them.
+User=pivx
+WorkingDirectory=/opt/rustyblox
+ExecStart=/opt/rustyblox/rustyblox
+Environment=RUST_LOG=info HOME=/var/lib/rustyblox
+StateDirectory=rustyblox
+StateDirectoryMode=0700
+Restart=always
+RestartSec=10
+LimitNOFILE=65536
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

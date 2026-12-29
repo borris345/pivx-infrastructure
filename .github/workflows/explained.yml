@@ -1,0 +1,16 @@
+# Every pull request has to say in plain words what's wrong today, what it changes, its drawbacks, and how it was tested.
+name: Explained
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  explained:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/explained.py
+        env:
+          BODY: ${{ github.event.pull_request.body }}

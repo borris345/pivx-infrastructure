@@ -1,0 +1,30 @@
+# Once a month, saves what the copies on GitHub leave out: downloads, issues, comments and wikis. See backup.py.
+name: Backup
+on:
+  schedule: [{cron: "9 2 1 * *"}]
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/backup.py, .github/workflows/backup.yml]
+permissions:
+  contents: read
+jobs:
+  try:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/backup.py --try PIVX-Project/PIVX-SPMT PIVX-Labs/VanityGen PIVX-Project/PIVX-Paperwallet
+        env:
+          GH_TOKEN: ${{ github.token }}
+  save:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/backup.py
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,31 @@
+# Building the explorer takes a long time, so this only runs when its script changes and once a week.
+name: Test the explorer build
+on:
+  push:
+    branches: [main]
+    paths: [server-scripts/3-explorer.sh, .github/workflows/explorer.yml]
+  pull_request:
+    paths: [server-scripts/3-explorer.sh, .github/workflows/explorer.yml]
+  schedule:
+    - cron: "11 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: explorer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  explorer-builds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: The explorer code this uses still builds
+        timeout-minutes: 60
+        run: |
+          sudo apt-get update -q && sudo apt-get install -q -y clang libclang-dev cmake pkg-config libssl-dev
+          commit=$(sed -n 's/^COMMIT=\([0-9a-f]*\).*/\1/p' server-scripts/3-explorer.sh)
+          git clone -q https://github.com/Liquid369/rusty-blox /tmp/src && cd /tmp/src && git checkout -q "$commit"
+          (cd frontend && npm ci && npm run build)
+          cargo build --release --locked --bin rustyblox

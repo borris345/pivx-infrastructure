@@ -1,0 +1,18 @@
+# PIVX testnet settings for Seedcrystal, which only comes with mainnet.
+# From PIVX-Project/PIVX master, 21 December 2026 (21415de22). On 29 December 2026 all 32 testnet
+# nodes tried answered with these network values, and all of them ran protocol 70928.
+id = "pivx-testnet"
+magic = "f6e7d6cb"        # src/chainparams.cpp, testnet pchMessageStart
+default_port = 51474      # src/chainparams.cpp, testnet nDefaultPort
+protocol_version = 70928  # src/version.h, PROTOCOL_VERSION
+min_peer_version = 70927  # src/version.h, MIN_PEER_PROTO_VERSION_AFTER_ENFORCEMENT
+min_serve_version = 70928 # testnet already runs the 6.0 rules, which older nodes can't follow
+version_trailer = "none"
+block_interval_secs = 60
+addrv2_min_version = 70923
+addrv2_placement = "before_verack"
+seed_flags = 0x1
+filters = [0x1]
+bootstrap_dns = ["pivx-testnet.seed.fuzzbawls.pw", "pivx-testnet.seed2.fuzzbawls.pw"]
+bootstrap_fixed = ["5.135.131.99:51474", "139.99.130.196:51474", "139.99.130.199:51474",
+  "169.58.75.143:51474", "169.58.75.144:51474", "217.77.13.82:51474"]

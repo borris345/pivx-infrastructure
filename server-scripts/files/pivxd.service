@@ -1,0 +1,22 @@
+[Unit]
+Description=PIVX node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pivx
+ExecStart=/opt/pivx/bin/pivxd -conf=/etc/pivx/pivx.conf -datadir=/var/lib/pivx -paramsdir=/opt/pivx/share/pivx
+Restart=always
+RestartSec=30
+# Closing cleanly can take a while. Cutting it short can damage the blockchain files.
+TimeoutStopSec=15min
+# It may only write to its own folder.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pivx
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

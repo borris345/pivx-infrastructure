@@ -1,0 +1,6 @@
+[Unit]
+Description=Check that the PIVX node still answers
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pivx-node-check

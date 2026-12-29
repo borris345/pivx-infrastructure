@@ -1,0 +1,18 @@
+{
+  "wallet_servers": [
+    {"url": "https://lithuania.fuzzbawls.pw:8080"},
+    {"url": "https://latvia.fuzzbawls.pw:8080"},
+    {"url": "https://charlotte.fuzzbawls.pw:8080"}
+  ],
+  "explorers": ["https://explorer.pivx.org", "https://explorer.pivxla.bz"],
+  "testnet_explorers": ["https://testnet-explorer.liquid369.wtf"],
+  "seeders": ["pivx.seed.fuzzbawls.pw", "pivx.seed2.fuzzbawls.pw", "dnsseed.liquid369.wtf"],
+  "testnet_seeders": ["pivx-testnet.seed.fuzzbawls.pw", "pivx-testnet.seed2.fuzzbawls.pw"],
+  "pages": [
+    "https://pivx.org",
+    "https://forum.pivx.org",
+    "https://docs.pivx.org",
+    "https://github.com/PIVX-Project/PIVX",
+    "https://github.com/PIVX-Project/PIVX/releases/download/v5.6.1/SHA256SUMS.asc"
+  ]
+}

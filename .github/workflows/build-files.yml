@@ -1,0 +1,89 @@
+# Building PIVX Core needs about 50 files from other websites, and some of those have already disappeared.
+# Every week this downloads them all with PIVX's own Makefile, which checks each one against PIVX's code,
+# and keeps a copy in the release "build-files".
+name: Build files
+on:
+  schedule: [{cron: "17 5 * * 2"}]
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/build-files.yml]
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [v5.6.1, master]
+    steps:
+      - uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: "${{ matrix.version }}", persist-credentials: false}
+      - name: Download everything, for every kind of computer
+        run: |
+          mkdir -p /tmp/files
+          for computer in x86_64-unknown-linux-gnu aarch64-linux-gnu arm-linux-gnueabihf i686-pc-linux-gnu x86_64-w64-mingw32 x86_64-apple-darwin14; do
+            echo "::group::$computer"
+            make -s -C depends HOST=$computer SOURCES_PATH=/tmp/files download-one
+            echo "::endgroup::"
+          done
+          # The Rust code, as one bundle.
+          make -s -C depends SOURCES_PATH=/tmp/files CRATE_ARCHIVE="/tmp/files/pivx-${{ matrix.version }}-crates-$(sha256sum Cargo.lock | cut -c1-12).tar.gz" download-crates
+          rm -rf /tmp/files/download-stamps
+          ls -l /tmp/files
+      - uses: actions/upload-artifact@v7
+        with: {name: "files-${{ matrix.version }}", path: /tmp/files, retention-days: 1, compression-level: 0, if-no-files-found: error}
+
+  save:
+    needs: collect
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: {path: files, merge-multiple: true}
+      - name: Add what isn't saved yet. Nothing is ever replaced or deleted.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > notes.md <<'END'
+          Unchanged copies of the files that PIVX Core's own Makefile downloads, for 5.6.1 and for master. Each one was checked against the checksum in PIVX's code first. They belong to their own projects, under their own licences.
+
+          If one of the original websites is gone, download all files on this page, put them in `depends/sources`, and build as usual.
+          END
+          gh release view build-files > /dev/null 2>&1 || gh release create build-files --latest=false --title "Files needed to build PIVX Core" --notes-file notes.md
+          gh release edit build-files --notes-file notes.md
+          gh release view build-files --json assets --jq '.assets[].name' | sort > saved.txt
+          cd files
+          for f in *; do grep -qxF -- "$f" ../saved.txt || gh release upload build-files "$f"; done
+
+  prove:
+    name: The copy has everything
+    needs: save
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [v5.6.1, master]
+    steps:
+      - uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: "${{ matrix.version }}", persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {name: "files-${{ matrix.version }}", path: checked}
+      - name: Compare the copy with the checked files, then collect everything without internet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download build-files -R "$GITHUB_REPOSITORY" -D copy
+          for f in checked/*; do
+            case $f in *-crates-*) test -s "copy/${f#checked/}" ;; *) cmp "$f" "copy/${f#checked/}" ;; esac
+          done
+          for computer in x86_64-unknown-linux-gnu aarch64-linux-gnu arm-linux-gnueabihf i686-pc-linux-gnu x86_64-w64-mingw32 x86_64-apple-darwin14; do
+            sudo unshare --net make -s -C depends HOST=$computer SOURCES_PATH="$PWD/copy" download-one
+          done
