@@ -10,7 +10,7 @@ Some people want masternode votes to decide everything, and others say that vote
 
 - **Votes decide money,** as they do today.
 - **The people who do the work decide the rest.** A vote can stop somebody's funding, but it can't take away their role, servers or access.
-- **A vote about anything else is advice,** from masternode owners and one day from stakers too. If the people who do the work decide differently, whoever looks after that part says why on the forum, within 14 days.
+- **A vote about anything else is advice,** from masternode owners and one day from stakers too. If the people who do the work decide differently, it helps if they say why on the forum, within about 14 days.
 - **In return, there are three requests:** a second person for every part, who can step in the same day, nothing new that everybody uses in one person's own name, and 60 days' notice before anybody stops. Nobody has agreed to them yet, and nobody can be forced.
 
 ## Who does what
@@ -44,7 +44,8 @@ Nobody new should look after more than two parts. What you look after today, you
 |---|---|---|
 | Keeping PIVX running: these scripts and guides | The automatic tests. A script from somebody new also needs a person who can read code | Straight away |
 | Telling people to use a server or a script | Two people who didn't write it and don't run it | When both have tried it |
-| New ideas, and anything in a wallet or PIVX Core | Somebody else who understands it. For Core, PIVX's own developers | At least 7 days. Silence is never a yes |
+| New ideas in this project | Somebody else who understands it | At least 7 days. Silence is never a yes |
+| Suggestions for a wallet or PIVX Core | The people who develop that wallet or PIVX Core | As long as they want |
 | Money | A masternode vote, as today | The normal monthly vote |
 | Who the owners of this project are, changing these rules, and taking away access to this project from somebody who broke them. Nobody loses a server or a part of PIVX this way | At least three people from different teams, and not the person who asked for it | At least 14 days of talk first |
 | Stopping a service | Whoever runs it | The request is 60 days' notice |
@@ -56,7 +57,7 @@ Until there are three people from different teams, big changes to this project w
 - **Every change explains itself in plain words:** what's wrong today, what it changes, its drawbacks, and how it was tested. If you don't understand it, that's a good reason to say no.
 - Nobody approves their own work. One person with two accounts counts as one person.
 - Nobody gets access because it's urgent, or because other people push for them.
-- A name that is built into a wallet needs two people who can change it, and it has to be paid for two years ahead.
+- If a new name from this project is ever built into a wallet, two people should be able to change it, and it should be paid for two years ahead. This isn't about names that people already own.
 - Help is only given in public. Nobody here will ever ask for your coins, recovery words, private keys or control of your computer.
 - Never write in public who holds a key, the domain or an account.
 
@@ -64,7 +65,7 @@ Until there are three people from different teams, big changes to this project w
 
 - That's welcome. Say which AI you used and what it did. A named person is always responsible.
 - An AI can't approve anything, and never counts as a person.
-- At most two changes to a wallet or PIVX Core waiting at a time, so that nobody is flooded.
+- From this project, at most two suggestions for a wallet or PIVX Core wait at a time, so that nobody is flooded.
 - Most of what is here so far was written with AI, so it needs your eyes more than most.
 
 ## Working from anywhere
