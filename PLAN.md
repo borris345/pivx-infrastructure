@@ -18,7 +18,7 @@ Some people want masternode votes to decide everything. Others say that votes ar
 
 1. **Votes decide money,** as they do today.
 2. **The people who do the work decide the rest.** What you look after, you keep. A vote can stop somebody's funding, but it can't take away their role, servers or access.
-3. **A vote about anything else is advice.** If the people who do the work decide differently, whoever looks after that part says why on the forum, within 14 days.
+3. **A vote about anything else is advice.** If the people who do the work decide differently, it helps if they say why on the forum, within about 14 days.
 4. **In return, there are three requests,** so that nothing depends on one person:
    - a second person for every part, who can step in the same day. [The job list](JOBS.md) shows which parts still need one
    - nothing new that everybody uses is in one person's own name. What somebody already owns stays theirs
@@ -28,9 +28,9 @@ Some people want masternode votes to decide everything. Others say that votes ar
 
 | | What they'd get | What they'd be asked for |
 |---|---|---|
-| **People who do the work** | They keep what they run, and decide how it's done | A second person, 60 days' notice, and a public answer when they go against a vote |
+| **People who do the work** | They keep what they run, and decide how it's done | The three requests above |
 | **Masternode owners** | The same votes about money as today, and services that don't disappear overnight | To see a vote about anything else as advice |
-| **Stakers** | Nothing yet. But [a vote where everybody gets a say](../../blob/idea-list/ideas/staker-votes.md) works in a private test network now | To start with a vote that's only advice |
+| **Stakers** | Nothing yet. But [a vote where everybody gets a say](../../blob/idea-list/ideas/staker-votes.md) works in a private test network now. That page also has an idea for much later, where those votes would count for money too. It would need a network upgrade, and it isn't part of this proposal | To start with a vote that's only advice |
 
 **What if somebody says no?** Then that's their choice. Nobody can be forced, and this proposal doesn't try to. Masternode owners can already ask about these things before they vote, and everybody decides for themselves. That needs no new rule.
 
@@ -43,8 +43,8 @@ Who decides what:
 | **Money** | Masternode vote, as today |
 | **This project's own scripts and guides** | The automatic tests. A script from somebody new also needs a person who can read code |
 | **A server** that somebody runs | Whoever runs it. The request is 60 days' notice before it stops |
-| **PIVX's GitHub,** and what goes into the code | The people who own and maintain it, as today. The request is that a second person checks every change |
-| **Moving** the code, the website or the downloads | The people who look after them, after at least 14 days of talk in public |
+| **PIVX's GitHub,** and what goes into the code | The people who own and maintain it, as today. A suggestion: a second person checks every change |
+| **Moving** the code, the website or the downloads | The people who look after them, as today. A suggestion: talk about it in public first |
 | **The chain's rules** | The developers write them, and everybody who runs a node decides by updating or not, as today |
 | **An emergency,** such as a stolen login | Whoever runs that part, together with their second person. They tell everybody what happened |
 
