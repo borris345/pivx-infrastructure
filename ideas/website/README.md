@@ -1,6 +1,6 @@
-# A simple replacement for pivx.org
+# An example of a simple website
 
-**This is only a draft. It only goes on pivx.org if the people who look after the website want it.**
+**The main idea is [the list of ready-made changes for pivx.org](CHANGES-FOR-PIVX-ORG.md),** which can be approved one by one. This page is about something for later: how a site could work where every change is a pull request that only needs a click. It's only an example, and nothing goes on pivx.org unless the people who look after it want it.
 
 Today's site has 36 pages and about 250 news posts, its last news is from April 2026, and only a few people can change it. This one has five short pages. Anybody can suggest a change on GitHub, somebody else checks it, and then it goes live.
 
