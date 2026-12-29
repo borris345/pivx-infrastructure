@@ -11,11 +11,11 @@ Some people want masternode votes to decide everything, and others say that vote
 - **Votes decide money,** as they do today.
 - **The people who do the work decide the rest.** A vote can stop somebody's funding, but it can't take away their role, servers or access.
 - **A vote about anything else is advice,** from masternode owners and one day from stakers too. If the people who do the work decide differently, whoever looks after that part says why on the forum, within 14 days.
-- **In return,** every part has a second person who can take over the same day, nothing new that everybody uses is in one person's own name, and anybody who wants to stop gives 60 days' notice.
+- **In return, there are three requests:** a second person for every part, who can step in the same day, nothing new that everybody uses in one person's own name, and 60 days' notice before anybody stops. Nobody has agreed to them yet, and nobody can be forced.
 
 ## Who does what
 
-- **If you look after a part of PIVX today, you keep it.** We only ask who could take over if you were away.
+- **If you look after a part of PIVX today, you keep it.** The only question is who could step in if you were away.
 - **A second person means a second server,** with its own login, run by somebody else. Sharing one server is the exception.
 - **Anyone can help from day one.** You don't need a form, your real name or a GitHub account.
 - **Nobody gets access by asking for it.** It's offered after at least 5 finished jobs over 90 days. Two people have to say yes, and there are 7 days for objections. Running a server never gives you access to this project.
@@ -30,11 +30,11 @@ Some people want masternode votes to decide everything, and others say that vote
 
 ## When somebody leaves
 
-People stop for all kinds of reasons: no funding, no time, illness. **A failed funding proposal doesn't remove anybody.** They can carry on, or stop with notice.
+People stop for all kinds of reasons: no funding, no time, illness. **A failed funding proposal doesn't remove anybody.** They can carry on for as long as they want.
 
-1. **They give 60 days' notice,** also after a failed proposal. Only illness, or something else that nobody could plan for, is a reason for less.
-2. **The second person takes over straight away.** They already have their own working login, or run the second server. Any key that only one person had is replaced, and the new one is published.
-3. **Within 30 days there's a new second person.** Whoever looks after the part now picks them, in public. Anybody can put themselves forward on the forum.
+1. **They're asked for 60 days' notice,** also after a failed proposal, so that somebody else has time to set something up. It's a request, and nobody has to work without pay. Sometimes notice isn't possible, for example with an illness.
+2. **The second person steps in straight away.** They already have their own working login, or run the second server. Any key that only one person had is replaced, and the new one is published.
+3. **Then somebody new becomes the second person,** within about 30 days. Whoever looks after the part now picks them, in public. Anybody can put themselves forward on the forum.
 
 Nobody new should look after more than two parts. What you look after today, you keep.
 
@@ -47,7 +47,7 @@ Nobody new should look after more than two parts. What you look after today, you
 | New ideas, and anything in a wallet or PIVX Core | Somebody else who understands it. For Core, PIVX's own developers | At least 7 days. Silence is never a yes |
 | Money | A masternode vote, as today | The normal monthly vote |
 | Who the owners of this project are, changing these rules, and taking away access to this project from somebody who broke them. Nobody loses a server or a part of PIVX this way | At least three people from different teams, and not the person who asked for it | At least 14 days of talk first |
-| Stopping a service | Whoever runs it | 60 days' notice |
+| Stopping a service | Whoever runs it | The request is 60 days' notice |
 
 Until there are three people from different teams, big changes to this project wait. Today there's only one.
 
@@ -72,4 +72,4 @@ Until there are three people from different teams, big changes to this project w
 - There are no live meetings. A decision counts when it's written on the forum or here.
 - Use simple English, or your own language with a translation. Give times in UTC.
 - We try to answer within 7 days. If we don't, ask again. That isn't rude.
-- If nothing happens on a job for 7 days, somebody else can take it, with no hard feelings.
+- If you say here that you'll do something and nothing happens for 7 days, somebody else can do it, with no hard feelings. This is never about what people already look after.
