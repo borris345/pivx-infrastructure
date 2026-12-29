@@ -19,11 +19,11 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 | [BUDGET-FINALIZATION.md](BUDGET-FINALIZATION.md) | **Urgent, needed from 5 January.** How to make sure proposals get paid |
 | [server-scripts](server-scripts) | Scripts that secure a server and set up each service |
 | [PROPOSAL.md](PROPOSAL.md) | Draft proposal for masternode owners |
-| [FORKS.md](FORKS.md) | Which PIVX repositories have been copied, and which still need to be |
+| [FORKS.md](FORKS.md) | Backup copies of PIVX's repositories, in case an original is ever lost |
 
 ## How to help
 
-- **Take a job.** You don't need to be a developer for a lot of them. Pick one in [JOBS.md](JOBS.md) and say so in the [sign-up issue](../../labels/sign-up), or on the [forum](https://forum.pivx.org) if you don't use GitHub.
+- **Be a second person for something.** You don't need to be a developer for a lot of it. Look in [JOBS.md](JOBS.md), and say what you'd like to help with in the [sign-up issue](../../labels/sign-up), or on the [forum](https://forum.pivx.org) if you don't use GitHub. The people who do these jobs now keep them.
 - **Check something.** Read a script or a page and tell us what's wrong: open an [issue](../../issues), or send a pull request with the fix.
 - **Try a script** on a test server and say what happened, even if it worked.
 
@@ -40,7 +40,7 @@ PIVX is a DAO, so nobody is in charge here. The people who look after a part of 
 ## Before a server goes live
 
 1. At least two people, not counting whoever wrote it, have read the script and run it on a test server.
-2. Every service has one person running it and a second person who can take over.
+2. Every service has one person running it and a second person who can step in.
 3. No server holds coins, wallet keys or masternode keys.
 
 The scripts and text here can be used by anyone, under the [MIT licence](LICENSE).

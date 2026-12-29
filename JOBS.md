@@ -65,9 +65,9 @@
 | The `gitian.sigs` and `pivx-detached-sigs` repositories | Fuzzbawls | |
 | Building on new Macs and other systems | Fuzzbawls | |
 
-## Everything else Fuzzbawls has been doing
+## Everything else Fuzzbawls does
 
-From [their proposal](https://forum.pivx.org/threads/core-devops-fuzz-q4-2026.3036/). Each of these needs a second person.
+From [their proposal](https://forum.pivx.org/threads/core-devops-fuzz-q4-2026.3036/). Each of these could use a second person.
 
 | Job | Now | Second person |
 |---|---|---|
