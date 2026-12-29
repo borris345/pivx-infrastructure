@@ -75,7 +75,7 @@ Drawbacks:
 - Votes are public, so they can be bought. People who sold their coins can still vote for that month.
 - An exchange could vote with its customers' coins.
 - Masternode votes aren't stored in the chain, so somebody has to save the list when voting closes.
-- It's [built](../../../pull/6) and tested with made-up blocks and votes. The test with real PIVX nodes isn't finished yet, and nobody has used it on the real network.
+- It's [built](../../../pull/6), and it passed a test with four real PIVX nodes in a private test network. But nobody has used it on the real network yet.
 
 ## Drawbacks
 
@@ -90,7 +90,7 @@ Drawbacks:
 
 ## How it was checked
 
-An AI assistant read the designs, PIVX's code and the forum. [The script for step 1](../../../pull/6) passed its first test, with four real PIVX nodes in a private test network. Nobody has used it on the real network yet. The percentages are estimates, with today's rewards and 21 to 24 million PIV staking, judged by [how hard blocks are to make](https://github.com/PIVX-Project/PIVX/blob/af60f19642c6356061049df253e8036e81879f4e/src/kernel.cpp#L60-L67). We named the accounts that uploaded the designs, didn't ask them, and found no vote on which should win.
+An AI assistant read the designs, PIVX's code and the forum. [The scripts](../../../pull/6) for step 1 and for everybody passed their first tests, with four real PIVX nodes in a private test network. Nobody has used them on the real network yet. The percentages are estimates, with today's rewards and 21 to 24 million PIV staking, judged by [how hard blocks are to make](https://github.com/PIVX-Project/PIVX/blob/af60f19642c6356061049df253e8036e81879f4e/src/kernel.cpp#L60-L67). We named the accounts that uploaded the designs, didn't ask them, and found no vote on which should win.
 
 ## What we need from you
 
