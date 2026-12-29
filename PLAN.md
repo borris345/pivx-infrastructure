@@ -19,31 +19,31 @@ Some people want masternode votes to decide everything. Others say that votes ar
 1. **Votes decide money,** as they do today.
 2. **The people who do the work decide the rest.** What you look after, you keep. A vote can stop somebody's funding, but it can't take away their role, servers or access.
 3. **A vote about anything else is advice.** If the people who do the work decide differently, whoever looks after that part says why on the forum, within 14 days.
-4. **In return, we ask for three promises,** so that nothing depends on one person:
-   - a second person for every part, who can take over the same day. [The job list](JOBS.md) shows which parts still need one
+4. **In return, there are three requests,** so that nothing depends on one person:
+   - a second person for every part, who can step in the same day. [The job list](JOBS.md) shows which parts still need one
    - nothing new that everybody uses is in one person's own name. What somebody already owns stays theirs
    - 60 days' notice before anybody stops
 
 **These are requests. Nobody has agreed to them yet.**
 
-| | What they get | What they give |
+| | What they'd get | What they'd be asked for |
 |---|---|---|
 | **People who do the work** | They keep what they run, and decide how it's done | A second person, 60 days' notice, and a public answer when they go against a vote |
-| **Masternode owners** | The same votes about money as today, and services that don't disappear overnight | Votes about anything else are advice |
-| **Stakers** | Nothing yet. [We want to give them a say too](../../blob/idea-list/ideas/staker-votes.md), but it still has to be built | It would start as advice |
+| **Masternode owners** | The same votes about money as today, and services that don't disappear overnight | To see a vote about anything else as advice |
+| **Stakers** | Nothing yet. But [a vote where everybody gets a say](../../blob/idea-list/ideas/staker-votes.md) works in a private test network now | To start with a vote that's only advice |
 
-**What if somebody says no?** Nobody can be forced, and this proposal doesn't try to. But masternode owners decide what gets paid. So they can ask for the three promises before they pay for a service, and change their vote if a promise isn't kept. That needs no new rule.
+**What if somebody says no?** Then that's their choice. Nobody can be forced, and this proposal doesn't try to. Masternode owners can already ask about these things before they vote, and everybody decides for themselves. That needs no new rule.
 
-**The weak spot:** it only works if people keep their word. If somebody doesn't want a second person, all we can do is set up another one next to theirs.
+**The weak spot:** it only works if people keep their word. If somebody doesn't want a second person, that's up to them. Anybody can still run another server next to theirs, as they can today.
 
 Who decides what:
 
 | Decision | Who decides |
 |---|---|
 | **Money** | Masternode vote, as today |
-| **Everyday work** that keeps PIVX running, such as fixing a script or a guide | The automatic tests. A script from somebody new also needs a person who can read code |
-| **A server** that somebody runs | Whoever runs it. We ask for 60 days' notice before it stops |
-| **PIVX's GitHub,** and what goes into the code | The people who own and maintain it, as today. We ask that a second person checks every change |
+| **This project's own scripts and guides** | The automatic tests. A script from somebody new also needs a person who can read code |
+| **A server** that somebody runs | Whoever runs it. The request is 60 days' notice before it stops |
+| **PIVX's GitHub,** and what goes into the code | The people who own and maintain it, as today. The request is that a second person checks every change |
 | **Moving** the code, the website or the downloads | The people who look after them, after at least 14 days of talk in public |
 | **The chain's rules** | The developers write them, and everybody who runs a node decides by updating or not, as today |
 | **An emergency,** such as a stolen login | Whoever runs that part, together with their second person. They tell everybody what happened |
@@ -72,11 +72,11 @@ Anybody can always switch off their own server. So nothing may depend on only on
 
 ## When somebody leaves
 
-People stop for all kinds of reasons: no funding, no time, illness. **A failed funding proposal doesn't remove anybody.** There may simply not have been enough in the budget. They can carry on, or stop with notice.
+People stop for all kinds of reasons: no funding, no time, illness. **A failed funding proposal doesn't remove anybody.** There may simply not have been enough in the budget. They can carry on for as long as they want.
 
-1. **They give 60 days' notice,** also after a failed proposal. Only illness, or something else that nobody could plan for, is a reason for less.
-2. **The second person takes over straight away.** They already have their own working login, or run the second server. Any key that only one person had is replaced, and the new one is published.
-3. **Within 30 days there's a new second person.** Whoever looks after the part now picks them, in public. Anybody can put themselves forward on the forum.
+1. **They're asked for 60 days' notice,** also after a failed proposal, so that somebody else has time to set something up. It's a request, and nobody has to work without pay. Sometimes notice isn't possible, for example with an illness.
+2. **The second person steps in straight away.** They already have their own working login, or run the second server. Any key that only one person had is replaced, and the new one is published.
+3. **Then somebody new becomes the second person,** within about 30 days. Whoever looks after the part now picks them, in public. Anybody can put themselves forward on the forum.
 
 Nobody new should look after more than two parts. What you look after today, you keep.
 
@@ -88,7 +88,7 @@ They have the same say over money as today. They get no extra say over anything 
 
 On 28 December, [on the forum](https://forum.pivx.org/threads/core-devops-fuzz-q4-2026.3036/): if their proposal fails, the DNS seeders and the SPMT/PET4L servers will be shut down. They said they don't want this to happen, that they will keep their access to GitHub, and that it won't lead to unnecessary code changes. They have run these services for years, own the domains they use, and are free to stop.
 
-On 29 December, in the same place: the GitHub has had several owners for many years, so its administration is already covered if somebody can't go on. Who owns it isn't decided by masternode votes, on purpose. The servers are their own property, and nobody can claim them. **This proposal doesn't try to.** It sets up new ones next to them.
+On 29 December, in the same place: the GitHub has had several owners for many years, so its administration is already covered if somebody can't go on. Who owns it isn't decided by masternode votes, on purpose. The servers are their own property, and nobody can claim them. **This proposal doesn't try to.** The idea is only that other people could run new ones next to them.
 
 Eric_Stanek, who doesn't want votes to decide more than money, wrote in the same place that a plan for when somebody suddenly can't go on is fair, and that every PIVX account should have one. They also wrote that this is something else than a hand-over plan after a failed vote, and they're against that. This proposal doesn't ask anybody to hand over what's theirs. It asks for a second person.
 
@@ -100,7 +100,7 @@ Eric_Stanek, who doesn't want votes to decide more than money, wrote in the same
 | **Wallets and nodes already running** | Should carry on, because they remember other nodes |
 | **SPMT and PET4L** | Lose their built-in servers. Users can add another by hand, or use their own node |
 | **Monthly payouts** | Nobody gets paid if nobody submits the budget. Fuzzbawls has been doing it, but [anyone can](BUDGET-FINALIZATION.md) |
-| **Later on** | Fuzzbawls also handles most code reviews, Mac releases, Ubuntu packages, the Snap package and translations. [Each needs a second person](JOBS.md#code-and-releases) |
+| **Later on** | Fuzzbawls also handles most code reviews, Mac releases, Ubuntu packages, the Snap package and translations. [Each could use a second person](JOBS.md#code-and-releases) |
 
 ## 1. Before 5 January
 
@@ -134,7 +134,7 @@ What it takes, so that one person being away never stops it:
 - **At least two owners** who can give somebody new access
 - **At least two people who can make and sign a release**
 
-Maybe that's already the case. It's up to today's owners, and nobody has to hand anything over. We only ask them: **if one person is away or leaves, can changes still go in and get released?** Yes or no is enough. Please don't post names.
+Maybe that's already the case. It's up to today's owners, and nobody has to hand anything over. There's only one question to them: **if one person is away or leaves, can changes still go in and get released?** Yes or no is enough. Please don't post names.
 
 The copies are only for an emergency, for example if nobody can get into PIVX's GitHub any more. Then these would be the steps:
 
@@ -149,6 +149,8 @@ Copying a repository leaves out its issues, comments, wiki and downloads. We [sa
 **Don't release a wallet from the copies until at least two developers can review Core changes.** A badly checked wallet can lose people's money.
 
 ## 4. Wallet updates
+
+**These are suggestions for PIVX's developers. They decide if and when any of it happens.**
 
 **Core.** Seeder addresses are built in, so new seeders only help once there's an update.
 
@@ -185,7 +187,7 @@ Fuzzbawls' key stays in `contrib/gitian-keys`. It's needed to check releases.
 
 ## 6. What can't be copied
 
-These can only be handed over by whoever has them now, so **ask for a backup person for each**:
+There's no copy of these, and they stay with the people who have them now. The only question to them is **whether each one has a trusted second person**:
 
 - the `pivx.org` domain and its DNS
 - the forum and Discord
@@ -204,9 +206,9 @@ These can only be handed over by whoever has them now, so **ask for a backup per
 | **Exchanges and services** | Nothing urgent. It's the same coin on the same chain. They need to know where new versions will be and which keys sign them |
 | **Other wallets, explorers and price sites** | Change their links |
 
-Jeffrey would be the right person to talk to exchanges, once there's something agreed and tested to tell them. Telling them too early could make an exchange remove PIVX for no reason.
+Nothing is planned, so there's nothing to tell exchanges now. Telling them something too early could make an exchange remove PIVX for no reason. If there ever is something, Jeffrey might be the right person, if they want to.
 
-A move isn't finished until `pivx.org`, exchanges and services point to the new place. So it only makes sense if the developers agree in public first. A masternode vote about it is advice.
+A move would only be finished when `pivx.org`, exchanges and services point to the new place. So it would only make sense if the developers agree in public first. A masternode vote about it is advice.
 
 ## Other work going on
 
@@ -216,5 +218,5 @@ A move isn't finished until `pivx.org`, exchanges and services point to the new 
 
 - **Two GitHubs.** PIVX's own GitHub is the real one, and the copies are only a backup. People could still mix them up, and scammers could use that. Publish the signing keys in several places first.
 - **No reviewers.** Then the copies are only a backup.
-- **A rushed split.** Exchanges may react badly. Give them one contact and a clear message.
-- **The same problem again.** Don't let one person end up running everything, including whoever started this.
+- **A rushed move.** Exchanges could react badly. That's one more reason why this proposal doesn't move anything.
+- **The same problem again.** Nobody should end up running everything, whoever it is.
