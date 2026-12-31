@@ -1,0 +1,85 @@
+# Tests ideas/staker-vote: first with made-up blocks, then with four real PIVX nodes in PIVX's private test mode.
+# Those nodes only talk to each other. The whole test takes a few minutes, and never touches the real PIVX network.
+# There are two jobs at the same time: one for count.py, and one for everyone.py.
+name: Staker vote
+# It only runs when the code changes, not when only the text does.
+on:
+  push:
+    branches: [idea-staker-vote]
+    paths: [ideas/staker-vote/*.py]
+  pull_request:
+    types: [opened, reopened]
+    paths: [ideas/staker-vote/*.py, .github/workflows/staker-vote.yml]
+permissions:
+  contents: read
+concurrency:
+  group: staker-vote-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  VERSION: 5.6.1
+  # From the signed SHA256SUMS.asc of the official release.
+  SUM: 6704625c63ff73da8c57f0fbb1dab6f1e4bd8f62c17467e05f52a64012a0ee2f
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Made-up blocks and votes
+        run: |
+          python3 ideas/staker-vote/test_count.py
+          echo "- passed: the tests with made-up blocks" >> "$GITHUB_STEP_SUMMARY"
+      - &pivx
+        uses: actions/checkout@v7
+        with: {repository: PIVX-Project/PIVX, ref: af60f19642c6356061049df253e8036e81879f4e, path: core, persist-credentials: false}
+      - &release
+        name: Get the official PIVX release
+        run: |
+          file=pivx-$VERSION-x86_64-linux-gnu.tar.gz
+          curl -fL --retry 3 --proto '=https' -o "/tmp/$file" "https://github.com/PIVX-Project/PIVX/releases/download/v$VERSION/$file"
+          echo "$SUM  /tmp/$file" | sha256sum -c -
+          tar -xzf "/tmp/$file" -C /tmp --no-same-owner
+          # The test framework looks for the programs and for these two files in fixed places.
+          cp "/tmp/pivx-$VERSION/bin/pivxd" "/tmp/pivx-$VERSION/bin/pivx-cli" core/src/
+          mkdir -p ~/.pivx-params && cp "/tmp/pivx-$VERSION"/share/pivx/*.params ~/.pivx-params/
+          printf '[environment]\nSRCDIR=%s\nBUILDDIR=%s\nEXEEXT=\nRPCAUTH=%s/share/rpcauth/rpcauth.py\n[components]\nENABLE_WALLET=true\nENABLE_UTILS=true\nENABLE_BITCOIND=true\n' \
+            "$PWD/core" "$PWD/core" "$PWD/core" > core/test/config.ini
+      - name: Real nodes and votes
+        run: |
+          cp ideas/staker-vote/count.py ideas/staker-vote/trial.py core/test/functional/
+          if python3 core/test/functional/trial.py > /tmp/trial.txt 2>&1; then
+            cat /tmp/trial.txt
+            echo "- passed: the trial with four real nodes, PIVX $VERSION" >> "$GITHUB_STEP_SUMMARY"
+          else
+            tail -n 25 /tmp/pivx_func_test_*/node*/regtest/debug.log || true
+            tail -n 80 /tmp/trial.txt
+            echo "- **FAILED: the trial with real nodes**" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+  everyone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - name: Made-up blocks, masternodes, payments and votes
+        run: |
+          python3 ideas/staker-vote/test_everyone.py
+          echo "- passed: the tests of everyone.py with made-up blocks" >> "$GITHUB_STEP_SUMMARY"
+      - *pivx
+      - *release
+      - name: Real nodes, masternodes, a budget payment and votes
+        run: |
+          cp ideas/staker-vote/{count,everyone,trial,trial_everyone}.py core/test/functional/
+          if timeout 12m python3 core/test/functional/trial_everyone.py > /tmp/trial.txt 2>&1; then
+            cat /tmp/trial.txt
+            echo "- passed: the trial of everyone.py with four real nodes, PIVX $VERSION" >> "$GITHUB_STEP_SUMMARY"
+          else
+            tail -n 25 /tmp/pivx_func_test_*/node*/regtest/debug.log || true
+            tail -n 80 /tmp/trial.txt
+            echo "- **FAILED: the trial of everyone.py with real nodes**" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
