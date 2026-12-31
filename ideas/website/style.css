@@ -1,0 +1,60 @@
+/* Everything about how the site looks. Change the colours here. */
+:root { --ink: #241733; --soft: #5d4f70; --paper: #fdfcff; --card: #f3eefa; --line: #dccfec; --brand: #5b2a91; --brand-ink: #fff; --hero: #2f1650; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f1ebf9; --soft: #bcaed0; --paper: #170d24; --card: #24163a; --line: #3d2a5c; --brand: #c9a6f5; --brand-ink: #241733; --hero: #2a1547; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--brand); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.hero a:focus-visible { outline-color: #fff; }
+.draft a:focus-visible { outline-color: #241733; }
+.draft { margin: 0; padding: .6rem 1.25rem; background: #ffd95c; color: #241733; text-align: center; }
+.draft a { color: inherit; }
+header, main, footer { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 2rem; padding-block: 1.25rem; }
+.logo { font-size: 1.6rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+nav a { color: var(--ink); text-decoration: none; padding: .35rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current] { border-color: var(--brand); }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; letter-spacing: -.02em; margin: 1.5rem 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.4rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+main > p, main > ul, main > ol, section > ol { max-width: 44rem; }
+.hero { background: var(--hero); color: #fff; border-radius: 1.5rem; padding: clamp(1.75rem, 6vw, 4.5rem); margin-block: .5rem 1.75rem; }
+.hero { display: flex; align-items: center; gap: 2rem; }
+.hero div { flex: 1; }
+.hero svg { flex: none; width: 14rem; }
+.hero .half { fill: #8d5bd1; }
+.hero .dots { fill: #c9a6f5; }
+.hero .line { fill: none; stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.hero h1 { margin-top: 0; max-width: 15ch; }
+.hero p { max-width: 38rem; font-size: 1.2rem; }
+.hero .button { background: #fff; color: #2f1650; }
+.hero .button.quiet { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.button { display: inline-block; background: var(--brand); color: var(--brand-ink); padding: .7rem 1.3rem; border-radius: .7rem; font-size: 1.0625rem; font-weight: 600; text-decoration: none; margin: .4rem .5rem .2rem 0; }
+.button.quiet { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-block: 1.75rem; }
+.cards article { background: var(--card); border-radius: 1rem; padding: 1.35rem; }
+.cards h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.cards p { margin: 0 0 .6rem; }
+.steps { padding-left: 1.4rem; }
+.steps li, main ul li { margin-block: .7rem; }
+.note { background: var(--card); border-left: 5px solid var(--brand); padding: .8rem 1.1rem; border-radius: .4rem; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 38rem; }
+th, td { text-align: left; vertical-align: top; padding: .8rem .9rem .8rem 0; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); font-weight: 600; }
+.downloads { display: flex; flex-wrap: wrap; gap: .75rem; }
+.downloads a { flex: 1 1 9rem; text-align: center; padding: .9rem 1rem; border-radius: .8rem; background: var(--card); font-weight: 600; text-decoration: none; }
+.downloads a:hover { background: var(--brand); color: var(--brand-ink); }
+code { background: var(--card); padding: .15em .4em; border-radius: .3em; font-size: .92em; overflow-wrap: anywhere; }
+@media (max-width: 44rem) {
+  .hero svg { display: none; }
+  table, tbody, tr, td { display: block; min-width: 0; }
+  tr:first-child { display: none; }
+  tr { padding-block: .9rem; border-bottom: 1px solid var(--line); }
+  td { padding: .1rem 0; border: 0; }
+}
+footer { margin-top: 4rem; padding-block: 1.5rem 3rem; border-top: 1px solid var(--line); color: var(--soft); }
+footer a { margin-right: 1.2rem; }
